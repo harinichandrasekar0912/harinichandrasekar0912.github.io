@@ -1,4 +1,4 @@
-/* scripts/main.js (source b88327072c1a4181), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/main.js (source 45d49f89bae74410), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/mwlpdepp";
@@ -483,6 +483,8 @@ var nav = document.querySelector(".nav-object");
 var core = nav && nav.querySelector(".nav-core");
 var light = core && core.querySelector(".plus-light");
 var PICTURE = "img, picture, video, canvas, .work-tile-media, .archive-bar, .about-portrait";
+var OUTSIDE = ".nav-object, [data-travel-ball]";
+var PAINT_ONLY = /^(opacity|filter|color|background-color|border(-(top|right|bottom|left))?-color|box-shadow|text-shadow|outline-color|text-decoration-color|fill|stroke)$/;
 var GRID = 40;
 var REACH = 11;
 var frame = 0;
@@ -490,6 +492,9 @@ var box = null;
 var clip = "";
 var wasLight = new WeakMap();
 var grids = {};
+var html = document.documentElement;
+var layout = null;
+var tripWasRunning = false;
 if (!light || !document.elementsFromPoint) {
 return;
 }
@@ -502,11 +507,217 @@ function pictureAt(x, y) {
 var hits = document.elementsFromPoint(x, y);
 var i;
 for (i = 0; i < hits.length; i += 1) {
-if (!hits[i].closest(".nav-object, [data-travel-ball]")) {
+if (!hits[i].closest(OUTSIDE)) {
 return hits[i].closest(PICTURE);
 }
 }
 return null;
+}
+function invalidate() {
+layout = null;
+}
+function scrollLeft() {
+return window.scrollX || window.pageXOffset || 0;
+}
+function scrollTop() {
+return window.scrollY || window.pageYOffset || 0;
+}
+function isFixed(element) {
+var node = element;
+while (node.offsetParent) {
+node = node.offsetParent;
+}
+return node !== document.body && node !== html && window.getComputedStyle(node).position === "fixed";
+}
+function pageBox(rect, fixed, scrollX, scrollY) {
+var dx = fixed ? 0 : scrollX;
+var dy = fixed ? 0 : scrollY;
+return { left: rect.left + dx, top: rect.top + dy, right: rect.right + dx, bottom: rect.bottom + dy, width: rect.width, height: rect.height,
+fixed: fixed };
+}
+function intersect(a, b) {
+return { left: Math.max(a.left, b.left), top: Math.max(a.top, b.top), right: Math.min(a.right, b.right), bottom: Math.min(a.bottom, b.bottom),
+fixed: a.fixed };
+}
+function edgesOf(style) {
+return {
+line: 2 + Math.max(parseFloat(style.borderTopWidth) || 0, parseFloat(style.borderRightWidth) || 0,
+parseFloat(style.borderBottomWidth) || 0, parseFloat(style.borderLeftWidth) || 0),
+corner: 2 + Math.max(parseFloat(style.borderTopLeftRadius) || 0, parseFloat(style.borderTopRightRadius) || 0,
+parseFloat(style.borderBottomRightRadius) || 0, parseFloat(style.borderBottomLeftRadius) || 0)
+};
+}
+function geometryIsAnimating(watched) {
+var animations = document.getAnimations ? document.getAnimations() : [];
+var i;
+var k;
+var animation;
+var target;
+var properties;
+var keyframes;
+for (i = 0; i < animations.length; i += 1) {
+animation = animations[i];
+target = animation.effect && animation.effect.target;
+if (!target || !watched.has(target) || animation.playState === "finished" || animation.playState === "idle") {
+continue;
+}
+properties = [];
+if (animation.transitionProperty) {
+properties.push(animation.transitionProperty);
+} else {
+keyframes = animation.effect.getKeyframes ? animation.effect.getKeyframes() : [];
+for (k = 0; k < keyframes.length; k += 1) {
+properties = properties.concat(Object.keys(keyframes[k]));
+}
+}
+for (k = 0; k < properties.length; k += 1) {
+if (!/^(offset|computedOffset|easing|composite)$/.test(properties[k]) &&
+!PAINT_ONLY.test(properties[k].replace(/[A-Z]/g, function (c) { return "-" + c.toLowerCase(); }))) {
+return true;
+}
+}
+}
+return false;
+}
+function measurePictures() {
+var scrollX = scrollLeft();
+var scrollY = scrollTop();
+var entries = [];
+var others = [];
+var boxes = new Map();
+var fits = new Map();
+var watched = new Set();
+var clips = new Map();
+function clipOf(node) {
+var known = clips.get(node);
+var style;
+var parentClip;
+var own = null;
+var edges;
+if (known !== undefined) {
+return known;
+}
+if (!node || node === html) {
+return null;
+}
+style = window.getComputedStyle(node);
+parentClip = style.position === "fixed" ? null : clipOf(node.parentElement);
+if (style.overflowX !== "visible" || style.overflowY !== "visible" || style.clipPath !== "none") {
+edges = edgesOf(style);
+own = { box: pageBox(node.getBoundingClientRect(), isFixed(node), scrollX, scrollY), line: edges.line, corner: edges.corner };
+}
+known = own && parentClip
+? { box: intersect(own.box, parentClip.box), line: Math.max(own.line, parentClip.line), corner: Math.max(own.corner, parentClip.corner) }
+: own || parentClip;
+clips.set(node, known);
+return known;
+}
+Array.prototype.forEach.call(document.querySelectorAll(PICTURE), function (element) {
+var style;
+var rect;
+var entry;
+var img;
+var node;
+var cut;
+var edges;
+if (element.closest(OUTSIDE)) {
+return;
+}
+style = window.getComputedStyle(element);
+rect = element.getBoundingClientRect();
+if (style.pointerEvents !== "none" && style.visibility === "visible" && rect.width && rect.height) {
+edges = edgesOf(style);
+cut = clipOf(element.parentElement);
+entry = { element: element, box: pageBox(rect, isFixed(element), scrollX, scrollY), line: edges.line, corner: edges.corner };
+entry.hit = cut ? intersect(entry.box, cut.box) : entry.box;
+if (cut) {
+entry.line = Math.max(entry.line, cut.line);
+entry.corner = Math.max(entry.corner, cut.corner);
+}
+entries.push(entry);
+boxes.set(element, entry.box);
+Array.prototype.forEach.call(element.children, function collect(child) {
+if (!child.matches(PICTURE) && !child.classList.contains("edge-vignette") && window.getComputedStyle(child).pointerEvents !== "none") {
+var childRect = child.getBoundingClientRect();
+if (childRect.width && childRect.height) {
+others.push(pageBox(childRect, entry.box.fixed, scrollX, scrollY));
+}
+}
+Array.prototype.forEach.call(child.children, collect);
+});
+}
+img = element.tagName === "IMG" ? element : element.querySelector("img");
+if (img && !boxes.has(img)) {
+boxes.set(img, pageBox(img.getBoundingClientRect(), isFixed(img), scrollX, scrollY));
+}
+if (img && !fits.has(img)) {
+fits.set(img, window.getComputedStyle(img).objectFit);
+watched.add(img);
+}
+for (node = element; node; node = node.parentElement) {
+watched.add(node);
+}
+});
+layout = {
+entries: entries,
+others: others,
+boxes: boxes,
+fits: fits,
+live: document.body.classList.contains("is-project-open") || geometryIsAnimating(watched)
+};
+}
+function onScreen(pageRect) {
+var dx = pageRect.fixed ? 0 : scrollLeft();
+var dy = pageRect.fixed ? 0 : scrollTop();
+return { left: pageRect.left - dx, top: pageRect.top - dy, right: pageRect.right - dx, bottom: pageRect.bottom - dy,
+width: pageRect.width, height: pageRect.height };
+}
+function rectOf(element) {
+var known = layout && !layout.live && layout.boxes.get(element);
+return known ? onScreen(known) : element.getBoundingClientRect();
+}
+function fitOf(img) {
+var known = layout && !layout.live && layout.fits.get(img);
+return known || window.getComputedStyle(img).objectFit;
+}
+function pictureFromBoxes(x, y) {
+var entries = layout.entries;
+var others = layout.others;
+var found = null;
+var i;
+var hit;
+var line;
+var corner;
+var dx;
+var dy;
+for (i = 0; i < others.length; i += 1) {
+hit = onScreen(others[i]);
+if (x > hit.left - 2 && x < hit.right + 2 && y > hit.top - 2 && y < hit.bottom + 2) {
+return undefined;
+}
+}
+for (i = 0; i < entries.length; i += 1) {
+hit = onScreen(entries[i].hit);
+line = entries[i].line;
+if (x <= hit.left - line || x >= hit.right + line || y <= hit.top - line || y >= hit.bottom + line) {
+continue;
+}
+dx = Math.min(x - hit.left, hit.right - x);
+dy = Math.min(y - hit.top, hit.bottom - y);
+corner = entries[i].corner;
+if (dx < line || dy < line || (dx < corner && dy < corner)) {
+return undefined;
+}
+if (found && !found.contains(entries[i].element)) {
+return undefined;
+}
+found = entries[i].element;
+}
+return found;
+}
+function pictureNear(x, y) {
+var found = layout && !layout.live ? pictureFromBoxes(x, y) : undefined;
+return found === undefined ? pictureAt(x, y) : found;
 }
 function gridOf(img) {
 var src = img.currentSrc || img.src;
@@ -568,8 +779,8 @@ img.addEventListener("load", queueUpdate, { once: true });
 }
 return false;
 }
-rect = img.getBoundingClientRect();
-fit = window.getComputedStyle(img).objectFit;
+rect = rectOf(img);
+fit = fitOf(img);
 scale = fit === "cover" ? Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight)
 : fit === "contain" ? Math.min(rect.width / img.naturalWidth, rect.height / img.naturalHeight) : 0;
 width = scale ? img.naturalWidth * scale : rect.width;
@@ -605,14 +816,22 @@ var found;
 var rect;
 var area;
 frame = 0;
+if (html.classList.contains("is-ball-animating")) {
+tripWasRunning = true;
+return;
+}
+tripWasRunning = false;
 if (!box) {
 return;
 }
+if (!layout || layout.live) {
+measurePictures();
+}
 points = [[box.x, box.y], [box.x - REACH, box.y], [box.x + REACH, box.y], [box.x, box.y - REACH], [box.x, box.y + REACH]];
 for (i = 0; i < points.length; i += 1) {
-found = pictureAt(points[i][0], points[i][1]);
+found = pictureNear(points[i][0], points[i][1]);
 if (found && found !== picture) {
-rect = found.getBoundingClientRect();
+rect = rectOf(found);
 area = Math.max(0, Math.min(rect.right, box.right) - Math.max(rect.left, box.left)) *
 Math.max(0, Math.min(rect.bottom, box.bottom) - Math.max(rect.top, box.top));
 if (area > best) {
@@ -622,7 +841,7 @@ picture = found;
 }
 }
 if (picture && !isLight(picture)) {
-rect = picture.getBoundingClientRect();
+rect = rectOf(picture);
 next = "inset(" +
 Math.max(0, rect.top - box.top).toFixed(1) + "px " +
 Math.max(0, box.right - rect.right).toFixed(1) + "px " +
@@ -639,15 +858,44 @@ if (!frame) {
 frame = window.requestAnimationFrame(update);
 }
 }
+["mouseover", "mouseout", "focusin", "focusout", "pointerdown", "pointerup", "transitionrun", "transitionend", "transitioncancel",
+"animationstart", "animationend", "animationcancel", "load"].forEach(function (type) {
+document.addEventListener(type, invalidate, { capture: true, passive: true });
+});
+if (document.fonts && document.fonts.addEventListener) {
+document.fonts.addEventListener("loadingdone", invalidate);
+}
+if (window.ResizeObserver) {
+new ResizeObserver(invalidate).observe(document.body);
+}
+if (window.MutationObserver) {
+new MutationObserver(function (records) {
+var i;
+var target;
+for (i = 0; i < records.length; i += 1) {
+target = records[i].target;
+if (target.nodeType !== 1 || !(target.closest(OUTSIDE) || target.classList.contains("edge-vignette"))) {
+invalidate();
+break;
+}
+}
+if (tripWasRunning && !html.classList.contains("is-ball-animating")) {
+queueUpdate();
+}
+}).observe(html, { subtree: true, childList: true, attributes: true,
+attributeFilter: ["class", "style", "hidden", "src", "srcset", "sizes", "width", "height", "data-tiles", "data-photo", "data-pixel", "data-about"] });
+}
 measure();
 queueUpdate();
 window.addEventListener("scroll", queueUpdate, { passive: true });
 window.addEventListener("resize", function () {
 measure();
+invalidate();
 queueUpdate();
 }, { passive: true });
 window.addEventListener("load", function () {
 measure();
+invalidate();
 queueUpdate();
 }, { once: true });
 }
