@@ -947,6 +947,22 @@
       }
     }
 
+    /* ?open=project-03 (used by the film page at /rainy-madras/): go straight to that work and open it, then tidy the address */
+    var deepLink = /[?&]open=([a-z0-9-]+)(?:&|$)/.exec(location.search);
+    var deepTrigger = deepLink ? document.querySelector('[data-project-trigger="' + deepLink[1] + '"]') : null;
+
+    if (deepTrigger) {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", location.pathname);
+      }
+
+      document.documentElement.style.scrollBehavior = "auto";
+      deepTrigger.scrollIntoView({ block: "center" });
+      document.documentElement.style.scrollBehavior = "";
+      pendingTrigger = deepTrigger;
+      window.setTimeout(request, 120);
+    }
+
     document.addEventListener("click", onEarlyClick, true);
     intents.forEach(function (type) {
       document.addEventListener(type, request, { capture: true, passive: true });

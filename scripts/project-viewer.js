@@ -942,6 +942,10 @@
             escapeHtml(project.summary),
             "</p>",
             project.meta ? '<p class="project-meta">' + metaHtml(project.meta) + "</p>" : "",
+            /* project.introLinks: links shown on the first panel, under the fact line (a code repository, a publication) */
+            (project.introLinks || []).filter(function (link) { return link && link.url; }).map(function (link) {
+              return '<p class="project-live project-intro-link"><a href="' + escapeHtml(link.url) + '"' + (link.sameTab ? "" : ' target="_blank" rel="noopener"') + ">" + escapeHtml(link.label || link.url) + "</a></p>";
+            }).join(""),
             "</div>",
             "</article>"
           ].join("");
@@ -967,6 +971,34 @@
             panel.heading ? "<h3>" + escapeHtml(panel.heading) + "</h3>" : "",
             panel.body ? "<p>" + escapeHtml(panel.body) + "</p>" : "",
             '<div class="project-panel-extra" data-panel-extra></div>',
+            "</div>",
+            "</article>"
+          ].join("");
+        }
+
+        /* panel.video: a playable film (an .mp4 with an optional poster picture); it loads nothing until it is played */
+        if (panel.video) {
+          var videoRatio = panel.ratio > 0 ? panel.ratio : 16 / 9;
+
+          return [
+            '<article class="project-panel is-landscape is-video" style="--ratio:' + videoRatio.toFixed(3) + '">',
+            '<figure class="project-panel-image project-panel-video">',
+            '<video controls playsinline preload="none"',
+            panel.poster ? ' poster="' + escapeHtml(imageUrl(panel.poster)) + '"' : "",
+            ' aria-label="' + escapeHtml(panel.alt || panel.heading || "") + '">',
+            '<source src="' + escapeHtml(panel.video) + '" type="video/mp4">',
+            "</video>",
+            "</figure>",
+            '<div class="project-panel-copy">',
+            '<p class="project-step">',
+            String(index + 1).padStart(2, "0"),
+            " / ",
+            stepTotal,
+            "</p>",
+            "<h3>",
+            escapeHtml(panel.heading),
+            "</h3>",
+            panel.body ? "<p>" + escapeHtml(panel.body) + "</p>" : "",
             "</div>",
             "</article>"
           ].join("");

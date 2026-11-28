@@ -1,4 +1,4 @@
-/* scripts/project-data.js (source 6596ead76c70c5d9), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-data.js (source 1d7708d786ae0949), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 window.HariniProjectData = [
 {
@@ -58,8 +58,12 @@ alt: "Home view of the Spatial Archive prototype, where drawings, photographs, n
 summary: "What if where something sits could say what it means? Spatial Archive is a three-dimensional research archive, built as a working web prototype. Research for one project ends up spread across folders, and folders cannot show how the pieces relate. Here, images, notes, drawings and 3D models sit in one navigable field, and the position of each item carries part of its meaning. The apartment material shown is sample content.",
 meta: "interaction design, web prototype · 2026 · hand sketches, javascript, three.js · individual project",
 ritual: "where-it-sits",
-liveUrl: "",
+liveUrl: "https://harini.xyz/spatial-archive/",
 liveLabel: "open the live archive ↗",
+introLinks: [
+{ url: "https://harini.xyz/spatial-archive/", label: "try the prototype at harini.xyz/spatial-archive ↗" },
+{ url: "https://github.com/harinichandrasekar0912/spatial-archive", label: "see the code on github ↗" }
+],
 panels: [
 {
 heading: "spatial archive",
@@ -134,6 +138,14 @@ body: "Images, PDFs, notes, drawings and 3D models share one workspace. A drawin
 image: "assets/images/work/project-02/panel-11.webp",
 alt: "A flat drawing of a building massing floating above the matching white 3D massing model in the dark workspace, with a thin thread running between them (sample material).",
 ratio: 1.753
+},
+{
+heading: "the demo",
+body: "A short walkthrough of the working prototype: projects laid out in space, drawings, PDFs and 3D models brought into one workspace, items pushed and pulled through depth, and a search that flies straight to what it finds. The apartment material shown is sample content.",
+video: "assets/videos/spatial-archive/spatial-archive-demo.mp4",
+poster: "assets/videos/spatial-archive/poster.webp",
+alt: "Demo video of the Spatial Archive prototype running on a laptop.",
+ratio: 1.778
 }
 ]
 },
@@ -144,6 +156,7 @@ image: "assets/images/work/project-03/hero-1600.webp",
 alt: "A rendered view down a narrow lane in low evening sun: sunlit plaster walls, a blue drum and a wooden chair by a doorway, and wet ground with puddles and fallen leaves running back between balconied houses.",
 summary: "Can one walk show how unevenly a city is cared for? A walk from a restored lakefront into a flooded lane, Chennai, 2050. The evening after the monsoon, the lakefront promenade is dry and the drains work. Around the corner, a narrow lane is still under water, and still lived in. The invented street is filmed as one continuous walk, so the contrast between the two places is seen rather than explained.",
 meta: "environment design, cinematic lighting · 2026 · sketchup, unreal engine 5, blender · individual, personal project",
+introLinks: [{ url: "rainy-madras/", label: "watch the film at harini.xyz/rainy-madras", sameTab: true }],
 panels: [
 {
 heading: "rainy madras",
@@ -218,6 +231,14 @@ body: "Overflow, backlit against the low sun: the lane sits lower than the road,
 image: "assets/images/work/project-03/panel-11.webp",
 alt: "Four views along the walk: a backlit drain spout gushing into a leaf-strewn puddle, a view deep into the flooded lane with a yellow bicycle and planks, a small plastered room with a high shelf of steel vessels, and a view back up the lane to the bright lakefront.",
 ratio: 1.766
+},
+{
+heading: "the film",
+body: "A real-time environment I built in Unreal Engine 5, in one continuous walk from a well kept lakefront road in Chennai into a neglected, flooded lane. I wrote the story and directed the camera, the sequence and the light.",
+video: "assets/videos/rainy-madras/rainy-madras-film.mp4",
+poster: "assets/videos/rainy-madras/poster.webp",
+alt: "Rainy Madras, the film: one continuous walk from the lakefront road into the flooded lane.",
+ratio: 1.778
 }
 ]
 },
@@ -400,6 +421,193 @@ body: "A low view from under the flight: the dark curved spine below and the two
 image: "assets/images/work/project-05/panel-12.webp",
 alt: "Render of the whole stair from low on the underside: the dark curved spine below and the two glass balustrade ribbons above.",
 ratio: 1.264
+}
+]
+},
+{
+id: "project-06",
+title: "beyond physical constraints",
+image: "assets/images/work/project-06/hero-1600.webp",
+alt: "Drawn ground and upper floor plans of The Black Cat, a bar in VRChat, beside an axonometric of its two floors: avatars gather at the bar, the booths, the mirrors and the gallery that looks down on the room.",
+summary: "If the reason for a staircase has gone, why is the staircase still there? Architecture Beyond Physical Constraints is my undergraduate dissertation for the Bachelor of Architecture at the School of Architecture and Planning, Anna University, Chennai. It asks which architectural rules persist in virtual worlds, where people can fly, teleport or pass through walls, and why. Three worlds that have run for years, the 1920s Berlin Project in Second Life, WesterosCraft in Minecraft and The Black Cat in VRChat, are read through one simple bypass test, a movement study, avatar counts, six design studies and a survey of 40 adults.",
+meta: "research, virtual environments · 2026 · documents and maps, movement study, avatar counts, design studies, survey · individual project, undergraduate dissertation",
+liveUrl: "",
+liveLabel: "read the dissertation ↗",
+panels: [
+{
+heading: "beyond physical constraints",
+body: ""
+},
+{
+heading: "one wall, four rules",
+body: "In a building, gravity, structure and the human body decide where walls, floors and stairs go. In a virtual world a wall only stops you if the software says so, yet these worlds are still full of entrances, streets, stairs and landmarks. So, when physical constraints are reduced or removed, which architectural rules persist, and why? Below, the four groups of reading and the gap they leave, a Second Life lecture that kept seats and a podium as signals but dropped shelter, and four kinds of constraint narrowed to five reasons.",
+image: "assets/images/work/project-06/panel-02.webp",
+alt: "A drawn strip of one wall under four rules: a wall that stops a figure, a wall with no collision, a wall the figure could jump but still avoids, and a wall locked behind permission or payment. Below, a drawn map of four groups of literature around the gap, a table of lecture room features in physical life and in Second Life, and four types of constraint linked to five reasons.",
+ratio: 1.670
+},
+{
+heading: "the bypass test",
+body: "Each element, such as a gate or a stair, is put through three questions: can people get past it another way, if so do they still use it, and why is it there? It is enforced, kept and used, or kept but ignored, and its reason is recorded as platform, simulated physics, convention, design intent or use. Five kinds of evidence feed one analysis sheet, and a reason is better supported where the sources agree. Where nobody was seen going round an element, the result is inferred and provisional.",
+image: "assets/images/work/project-06/panel-03.webp",
+alt: "A drawn flow chart of the bypass test: an element is either enforced, kept and used, or kept but ignored, and then given one of five reasons. Below, a drawn chart of five kinds of evidence, from documents and maps to the survey, feeding one analysis sheet for every element.",
+ratio: 1.094
+},
+{
+heading: "1920s berlin, second life",
+body: "A 1920s city centre, loosely based on a 1923 map of Berlin Mitte, fitted onto one region 256 metres across. Visitors arrive by train and walk through narrow streets to Unter den Linden and the Brandenburg Gate. Flying is allowed on only one Relaxed Rules Day a year, and some flats are façades with doors and windows but no rooms behind, because the platform limits how much can be built. The owner puts back constraints the software removed, and the architecture is kept mainly to be read. Drawn from the project's documents, without a site visit.",
+image: "assets/images/work/project-06/panel-04.webp",
+alt: "Five drawn frames of the arrival in Berlin, from the station through a narrow street and a boulevard lined with trees to the Brandenburg Gate. Below, a diagram of the route along Unter den Linden with landmarks and thresholds, four layers of rules from the platform to the architecture, a schematic street section with a tram, and a façade whose windows open either onto a usable room or onto nothing.",
+ratio: 1.784
+},
+{
+heading: "king's landing, westeroscraft",
+body: "WesterosCraft has been recreating Westeros in Minecraft since 2011, under building standards that read like planning regulations; each of King's Landing's 5,201 houses was approved in stages by moderators. Inside its wall the city is about 1,160 by 870 metres and roughly 78% built, with all five of Lynch's elements: paths, edges, districts, nodes and landmarks. A green slope, not a door, separates the Red Keep from the city. Even a narrow lane is 8 to 10 times as wide as a player: the streets follow the look of a city, not the avatar's body.",
+image: "assets/images/work/project-06/panel-05.webp",
+alt: "A drawn map of King's Landing read as paths, edges, districts, nodes and landmarks, beside an approximate map of the walled city in black and white, built against open, classified from the public Live Map. Below, a drawn section from the bay over the Red Keep, the city and the Dragonpit hill to the city wall and the fields, not to scale.",
+ratio: 1.501
+},
+{
+heading: "where players went",
+body: "Player positions on the public Live Map were read every 10 seconds over two sessions, with anonymous labels only. Of 19,968 moves, 51% were standing still, 37% walking and only 0.9% warps. Most arrivals into King's Landing came by warp and none through a landward gate, yet 7 of 15 warp landings fell just inside one gatehouse: the gate is bypassed as a passage but kept as an address. 57% of the readings inside the walls fell within 150 m of three landmarks covering 22% of the city, where open space is kept around them. Two weekday sessions on one server, so a small sample.",
+image: "assets/images/work/project-06/panel-06.webp",
+alt: "Every recorded move on the Live Map, walking in green, faster moves in orange and warps dashed, across the whole map and inside King's Landing, beside charts of players online, the speed of each move and the share of time. Below, a bar chart of time spent near the Red Keep, the Great Sept and the Dragonpit against their share of the city's area, and two grid maps of how built up each 25 metre square is and how dark its roofs are.",
+ratio: 1.560
+},
+{
+heading: "the black cat, vrchat",
+body: "A bar in VRChat, public since 2021, with more than 130 million recorded visits. Visitors pass a vestibule and a hallway into the main room, where an upper gallery looks down on the bar, and the mirrors are the main attraction. Five counts, 10 minutes apart, found 86 of 115 positions at the bar, the mirrors and the booths, and three on the stairs. Some rooms, such as the kitchen, the balcony and the secret doors, open only to paying supporters. One visit only, so people passing through are missed.",
+image: "assets/images/work/project-06/panel-07.webp",
+alt: "A drawn diagram of the route through The Black Cat, from the vestibule and hallway to the main room, the upper lounge and the rooms locked to supporters. Below, a drawn section through the atrium where people in the upper gallery watch those at the bar, and a table of avatars counted in seven zones every ten minutes, darkest at the bar and the mirrors.",
+ratio: 1.381
+},
+{
+heading: "six studies, forty answers",
+body: "I drew six design studies for a shared space where nothing forces any element, from a raised terrace and a ring of floating platforms to a base like a house and two linked rooms. Each keeps a floor, a place to arrive, a central meeting place and a quiet area. In the survey, 40 adults imagined a hangout where everyone can fly or teleport: a gathering space (35), a quieter area (34) and a floor (33) were chosen most, and stairs (16), roofs (15) and closable doors (14) least. Respondents with design training chose a landmark more often and walls less often, though the sample is too small to tell.",
+image: "assets/images/work/project-06/panel-08.webp",
+alt: "Six drawn design studies, each as a plan and an axonometric, with symbols for arrival, gathering, quiet area, landmark and flight. Below, a survey chart of which of ten elements 40 respondents would include, from a gathering space at 88% to closable doors at 35%, and a chart comparing people with and without a design background.",
+ratio: 1.175
+},
+{
+heading: "why it is there",
+body: "The worlds' own documents explain 13 of 22 elements by design intent and 12 by convention, and only two by use. The survey points elsewhere: use for gathering and quiet areas, design intent for arrival points and paths, simulated physics for floors and convention for stairs. Four patterns appear: rules that remain useful, rules that survive as signs, rules that are added on purpose, and rules that change form or disappear. Where the platform removes a limit, people add one back, through a flying ban, a review board or a paywall.",
+image: "assets/images/work/project-06/panel-09.webp",
+alt: "A table of what the documents of the 1920s Berlin Project, WesterosCraft and The Black Cat say each element is for, above a survey chart of the main reason given for seven elements, coloured by platform, simulated physics, convention, design intent and use.",
+ratio: 0.947
+},
+{
+heading: "eight lenses",
+body: "The hypothesis is partly supported: removing physical constraints does not remove architectural rules, but more of them become choices. After Jesse Schell, the findings are set out as eight lenses: the bypass, who else is here, inner contradiction, something to cling to, the illusion of freedom, the avatar's body, who holds the key, and used or read. The drawing is a small virtual hangout designed with them; it has not been built or tested. The fieldwork was short and I classified the evidence alone, so the next step is a design test with users.",
+image: "assets/images/work/project-06/panel-10.webp",
+alt: "A drawn axonometric of a small virtual hangout: an entrance path and a ramp to a raised platform, a round central gathering space, a tall landmark tower, a quiet room with walls, an open area and a dashed line marking the option to fly between spaces.",
+ratio: 1.803
+}
+]
+},
+{
+id: "project-07",
+title: "casa tranquilo",
+image: "assets/images/work/project-07/hero-1600.webp",
+alt: "Isometric view of Casa Tranquilo drawn in pale grey: a two-storey house under a tiled hip roof with a skylight over the courtyard, a swimming pool alongside and trees around the garden walls.",
+summary: "How much of a house can a set of drawings explain? Casa Tranquilo is a house in Goa, India, designed by DADO Architecture Studio, North Goa. After my internship at the studio, I produced its architectural drawings: two site plans, three floor plans, four sections, two elevations, an isometric view and an exploded axonometric view, thirteen drawings in all. DADO published the project on ArchDaily on 13 November 2026, with my drawings in the project gallery. The design of the house is the studio's; the drawings are mine.",
+meta: "architectural drawings, publication · 2026 · drawing set made after an internship at DADO Architecture Studio, published on ArchDaily",
+liveUrl: "https://www.archdaily.com/1188078/casa-tranquilo-dado",
+liveLabel: "see it on archdaily ↗",
+introLinks: [{ url: "https://www.archdaily.com/1188078/casa-tranquilo-dado", label: "see the publication on archdaily ↗" }],
+panels: [
+{
+heading: "casa tranquilo",
+body: ""
+},
+{
+heading: "two site plans",
+body: "The house sits at the far end of a long, narrow plot, reached from the road through an entrance gate and a driveway. The first site plan shows the ground floor in its setting; the second shows the roof, with the tiled hip roof, the skylight over the courtyard and the terraces.",
+image: "assets/images/work/project-07/panel-02.webp",
+alt: "Two long site plans stacked: a narrow plot running from the road to the house at its far end, first with the ground floor plan and then with the roof plan, each with a numbered legend, north point and scale bar.",
+ratio: 1.439
+},
+{
+heading: "the ground floor",
+body: "The rooms are arranged around a central courtyard, with the patio and swimming pool on the south side. The legend numbers seventeen spaces, from the foyer, living and TV room and bar to the kitchen, staff room and gardens. The section lines are marked around the edge of the plan.",
+image: "assets/images/work/project-07/panel-03.webp",
+alt: "Ground floor plan of the house with cut walls in black, furniture and planting in grey, a courtyard in the middle and a pale blue swimming pool to the south, with a numbered legend and scale bar below.",
+ratio: 1.280
+},
+{
+heading: "first floor and roof",
+body: "Upstairs, three bedrooms, terraces and a balcony sit around the courtyard. Above them, the tiled hip roof has a skylight over the courtyard. The exploded axonometric view lifts the house apart into its three layers: the roof, the first floor, and the ground floor with the garden.",
+image: "assets/images/work/project-07/panel-04.webp",
+alt: "The roof plan above the first floor plan on the left, beside a tall exploded axonometric view on the right in which the hip roof with its skylight, the first floor and the ground floor with the garden and pool float one above another.",
+ratio: 1.449
+},
+{
+heading: "four sections",
+body: "On the left, the two longitudinal sections, AA' and BB', run the length of the house through the bedrooms, staff quarters and living and TV room. On the right, the cross sections CC' and DD' cut through the master bedroom, the courtyard garden and the deck over the swimming pool. Figures and trees give the scale.",
+image: "assets/images/work/project-07/panel-05.webp",
+alt: "Four sections in a grid: two long sections through the two-storey house on the left, two shorter cross sections on the right stepping down to the swimming pool, each with cut slabs in black, small figures, pale trees and a numbered legend.",
+ratio: 1.790
+},
+{
+heading: "north and south elevations",
+body: "The north and south faces of the house, two storeys under the hip roof, with trees drawn in pale grey in front. The design is by DADO Architecture Studio; the drawing set is mine, published with the project on ArchDaily.",
+image: "assets/images/work/project-07/panel-06.webp",
+alt: "The north elevation above the south elevation, both drawn as fine grey lines: a two-storey house with a low hip roof, large openings and pale trees in front, with level markers and a scale bar.",
+ratio: 1.204
+}
+]
+},
+{
+id: "project-08",
+title: "reweaving ambattur",
+image: "assets/images/work/project-08/hero-1600.webp",
+alt: "Isometric model of Ambattur and Athipet: thousands of small white buildings with green trees, amenities picked out in colour, Ambattur Lake curving along the left edge, and the urban park, flea market and elevated plaza labelled on the waterfront.",
+summary: "Can a suburb built for industry become a fifteen minute neighbourhood? Reweaving Ambattur is an urban design study of Ambattur and Athipet, a former industrial suburb on Ambattur Lake in north west Chennai, made in the ninth semester studio and written up as a research paper with one co-author for the NASA India Research Conference. The neighbourhood already holds most of what daily life needs, but its amenities sit in the wrong places and its streets and lake edge are hard to walk. The proposal keeps its lake, its industry, its streets and its people, and reconnects them.",
+meta: "urban design, research paper · 2026 · site survey, mapping, revit · academic group project",
+panels: [
+{
+heading: "reweaving ambattur",
+body: ""
+},
+{
+heading: "a suburb built for production",
+body: "Ambattur grew around one of the largest industrial estates in South India: 1,167 acres, about 2,000 units and 2 lakh workers. Its roads, bus routes and housing were laid out to serve industry. The study area, about 2.25 sq km, lies between Ambattur Lake on the west and the estate and arterial roads on the north and east. Over the last two decades its industrial land has turned into housing, offices and shops, plot by plot, without a plan.",
+image: "assets/images/work/project-08/panel-02.webp",
+alt: "Satellite map of west Chennai with the main roads in yellow: Ambattur Lake at top left, dense housing and the Ambattur Industrial Estate across the middle, with a scale bar and north arrow.",
+ratio: 1.778
+},
+{
+heading: "a lake that lost ground",
+body: "The lake changed with the town. Ambattur Lake measured 692.83 acres in 1972 and 429.14 acres in 2016: nearly 40% of it was lost to building around it. Open ground that once held rainwater was covered, and inadequately treated sewage still enters the lake. The four maps, 1972, 1991, 2005 and 2016, show the water shrinking as building closes in.",
+image: "assets/images/work/project-08/panel-03.webp",
+alt: "Four maps of Ambattur Lake dated 1972, 1991, 2005 and 2016: blue water inside a dark red outline, with pink built land spreading across the later maps as the water shrinks.",
+ratio: 1.413
+},
+{
+heading: "one problem map, one plan",
+body: "The study mapped land use, streets, transit, amenities, public life, walking, safety, water and open land, then layered every issue on one problem map. Ambattur is a latent fifteen minute neighbourhood: the amenities exist, but they sit in the wrong places, and only 5 of 12 mapped bus stops physically exist. Measured at an older person's walking pace, more than half of older people have no daily need within fifteen minutes. Right, the master plan of all sites: eight interventions on one framework, with Vanagaram Road as the main spine and the lake as a new public edge.",
+image: "assets/images/work/project-08/panel-04.webp",
+alt: "Left, the problem map: the site boundary in red over contours and streets, with pedestrian conflict zones in blue, open drains in brown, critical junctions, amenity gaps and a long legend. Right, the master plan as an exploded isometric: the street network above, labelled with the urban park, incubation blocks and pedestrian network, over a massing model of the whole neighbourhood with the elevated plaza on the lake.",
+ratio: 1.724
+},
+{
+heading: "incubation blocks",
+body: "Small blocks are placed on reserved parks and public land inside the housing clusters, so that every home lies within a fifteen minute walk of daily needs. Each combines a park with rooms: some reserved for the cluster's measured needs, such as daycare, elder care, a clinic and local shops, the rest flexible and run by residents. The idea follows Bogotá's care blocks. The map shows the block sites, their walking catchments and the network that links them.",
+image: "assets/images/work/project-08/panel-05.webp",
+alt: "Plan of the neighbourhood beside the lake with the street network in olive brown, block sites marked by dark points inside shaded catchment circles, joined by red dotted lines.",
+ratio: 0.986
+},
+{
+heading: "people first streets",
+body: "All 56.8 km of streets are sorted into ten types by movement, place and measured width. Each type gets measures checked against Indian footpath guidance and Chennai's policy for walking and cycling, and every new section fits the existing right of way, so no land is acquired. Vanagaram Road becomes a people first spine with continuous footpaths, covered drains, bus stops and protected crossings. Works are phased, from paint, posts and kerbs within 18 months to full reconstruction in three to five years.",
+image: "assets/images/work/project-08/panel-06.webp",
+alt: "Plan of the site boundary in red with every street coloured by type in shades of brown and grey, the lake at top left and the Chennai Bypass as a heavy black line on the east.",
+ratio: 0.986
+},
+{
+heading: "back to the lake",
+body: "The lake edge becomes a continuous promenade with a floodable amphitheatre, wetlands that filter drain water and a footbridge that gives a safe crossing from the neighbourhood (above). Beside it, an 8.8 ha forest park turns flood prone low ground into a sponge for about 10,900 cubic metres, and a 500 m raised timber walk winds past 54 retained trees (below). Modelled on the same measure, older people without a daily need within fifteen minutes fall from 53% to 6%, and children from 35% to 1%. These gains are modelled, not measured: many proposals depend on agency consent and changes of use, and a fuller test needs residents' participation and monitoring.",
+image: "assets/images/work/project-08/panel-07.webp",
+alt: "Above, a sketch of a covered footbridge 6 m over a busy road, with stair towers, a ramp, a wheelchair user and the words \"a safe walkway towards the waterfront\". Below, a render of a raised timber walk on posts winding through trees, with three walkers, a small route plan, a section through the deck and notes on its length, height and junctions.",
+ratio: 0.982
 }
 ]
 },

@@ -1,4 +1,4 @@
-/* scripts/main.js (source d82c7ea7d19db9b9), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/main.js (source 4f0596fa1242e5e3), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/mwlpdepp";
@@ -732,6 +732,18 @@ window.requestIdleCallback(request, { timeout: 2000 });
 } else {
 window.setTimeout(request, 300);
 }
+}
+var deepLink = /[?&]open=([a-z0-9-]+)(?:&|$)/.exec(location.search);
+var deepTrigger = deepLink ? document.querySelector('[data-project-trigger="' + deepLink[1] + '"]') : null;
+if (deepTrigger) {
+if (window.history && window.history.replaceState) {
+window.history.replaceState(null, "", location.pathname);
+}
+document.documentElement.style.scrollBehavior = "auto";
+deepTrigger.scrollIntoView({ block: "center" });
+document.documentElement.style.scrollBehavior = "";
+pendingTrigger = deepTrigger;
+window.setTimeout(request, 120);
 }
 document.addEventListener("click", onEarlyClick, true);
 intents.forEach(function (type) {

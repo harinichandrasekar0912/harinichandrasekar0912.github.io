@@ -1711,6 +1711,29 @@ html:not([data-debug-nav-geometry="true"]) .debug-label {
   font-size: var(--text-xs);
 }
 
+/* a film at the end of a project (panel.video): shown whole on black, with the browser's own controls */
+.project-panel-video {
+  background: #000;
+}
+
+.project-panel-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  background: #000;
+}
+
+/* links on the first panel (project.introLinks) sit close under the fact line */
+.project-panel .project-intro-link {
+  margin-top: var(--space-3);
+}
+
+.project-panel .project-intro-link + .project-intro-link {
+  margin-top: var(--space-2);
+}
+
 .project-live a {
   color: var(--project-text);
   text-underline-offset: 0.25em;
