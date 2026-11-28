@@ -2114,19 +2114,34 @@
         return;
       }
 
+      /* scrolling within the same section: the labels are already right (only this function changes them), so nothing is touched */
+      if (!force && nextSection === currentSection) {
+        if (isOpen) {
+          updateSpokeGeometry();
+        }
+
+        return;
+      }
+
       currentSection = nextSection;
       items.forEach(function (button) {
         const original = originalTarget(button);
         const isCurrentDestination = currentSection !== "landing" && original === currentSection;
         const nextLabel = isCurrentDestination ? "home" : button.dataset.navOriginalLabel || original;
         const nextTarget = isCurrentDestination ? "landing" : original;
+        const nextAria = isCurrentDestination ? "go home" : "go to " + original;
 
         if (button.textContent.trim() !== nextLabel) {
           button.textContent = nextLabel;
         }
 
-        button.setAttribute("data-nav-target", nextTarget);
-        button.setAttribute("aria-label", isCurrentDestination ? "go home" : "go to " + original);
+        if (button.getAttribute("data-nav-target") !== nextTarget) {
+          button.setAttribute("data-nav-target", nextTarget);
+        }
+
+        if (button.getAttribute("aria-label") !== nextAria) {
+          button.setAttribute("aria-label", nextAria);
+        }
       });
 
       if (isOpen) {
