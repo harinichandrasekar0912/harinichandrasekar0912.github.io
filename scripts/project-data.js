@@ -263,7 +263,7 @@
       id: "project-04",
       title: "shade",
       image: "assets/images/work/project-04/hero-1600.webp",
-      alt: "Close view of a courtyard façade with rows of white vertical blades turned at an angle in front of dark glass, beside a pale vertical pier.",
+      alt: "Exploded isometric of one six metre control zone in warm paper tones: the slab edge and curtain wall, the slab edge brackets and actuators, and twelve linked blades pulled forward with their shadows, beside a few trees.",
       summary: "A façade study grown out of an IT office campus on Chennai's OMR, a group project by a team of 2 in the sixth-semester studio, 2025. Its courtyard façades used vertical fins that responded to the changing floor heights. In 2026, I returned to the project independently to test whether those fins could perform better environmentally, without losing the logic of the original design. First, I needed to understand the rule that placed them there.",
       meta: "façade study, climate-responsive design · 2025 to 2026 · revit, rhino, grasshopper, radiance, blender · individual study built on a group studio project, team of 2",
       panels: [
