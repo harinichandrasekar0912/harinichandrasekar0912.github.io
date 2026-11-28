@@ -137,6 +137,7 @@
     var shiftFrame = 0;
     var openToken = 0;
     var activeClone = null;
+    var INSTANT_CLOSE = true;
     var isClosingProject = false;
     var viewportWidth = window.innerWidth;
     var viewportHeight = window.innerHeight;
@@ -1386,6 +1387,17 @@
       closeButton.disabled = true;
       document.body.classList.add("is-project-closing");
       notifyProjectState("harini:project-closing");
+
+      /* closing is instant (Harini, 29 Nov): no travelling back to the first panel and no flight back onto the tile; the popup is
+         simply gone and the page is as it was. The animated way back below is kept for reference but no longer runs. */
+      if (INSTANT_CLOSE) {
+        if (flying) {
+          stopFlight(flying);
+        }
+
+        finishClose();
+        return;
+      }
 
       if (flying) {
         from = stopFlight(flying);

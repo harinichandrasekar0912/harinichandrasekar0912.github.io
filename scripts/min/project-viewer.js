@@ -1,4 +1,4 @@
-/* scripts/project-viewer.js (source fdaf8567ac2858dc), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-viewer.js (source 04cf67aa5ef21fba), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 function clamp(value, min, max) {
@@ -104,6 +104,7 @@ var pendingShift = 0;
 var shiftFrame = 0;
 var openToken = 0;
 var activeClone = null;
+var INSTANT_CLOSE = true;
 var isClosingProject = false;
 var viewportWidth = window.innerWidth;
 var viewportHeight = window.innerHeight;
@@ -1055,6 +1056,13 @@ shiftFrame = 0;
 closeButton.disabled = true;
 document.body.classList.add("is-project-closing");
 notifyProjectState("harini:project-closing");
+if (INSTANT_CLOSE) {
+if (flying) {
+stopFlight(flying);
+}
+finishClose();
+return;
+}
 if (flying) {
 from = stopFlight(flying);
 fromRadius = flying.style.borderRadius;

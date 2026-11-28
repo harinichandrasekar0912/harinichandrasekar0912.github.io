@@ -1,4 +1,4 @@
-/* scripts/main.js (source 4f0596fa1242e5e3), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/main.js (source b88327072c1a4181), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/mwlpdepp";
@@ -268,10 +268,22 @@ items.forEach(function (item) {
 item.addEventListener("click", function () {
 item.blur();
 });
-item.addEventListener("pointerenter", function () {
+var row = item.parentElement;
+function follow(event) {
+if (event.pointerType === "touch") {
+return;
+}
+if (event.clientX >= item.getBoundingClientRect().left) {
+if (activeItem !== item) {
 setActive(item);
-});
-item.addEventListener("pointerleave", function () {
+}
+} else {
+clearActive(item);
+}
+}
+row.addEventListener("pointerenter", follow);
+row.addEventListener("pointermove", follow);
+row.addEventListener("pointerleave", function () {
 clearActive(item);
 });
 item.addEventListener("focus", function () {
@@ -811,7 +823,6 @@ initArchivePlaceholders();
 initPlaceholderLinks();
 initViewportEdgeBlur();
 initTileImageFade();
-initImageVignette();
 initPlusDisc();
 initContactLinks();
 initThemeColour();

@@ -104,7 +104,7 @@
   }
 
   .archive-bars {
-    gap: var(--space-5);
+    --bar-gap: var(--space-5);
   }
 
   .archive-bar {
@@ -282,7 +282,7 @@
   .archive-bars {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    gap: clamp(1.1rem, 3vw, 1.8rem);
+    --bar-gap: clamp(1.1rem, 3vw, 1.8rem);
     justify-items: end;
   }
 

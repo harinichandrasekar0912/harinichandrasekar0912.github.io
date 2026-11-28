@@ -828,14 +828,7 @@ html:not([data-debug-nav-geometry="true"]) .debug-label {
 
 /* the bars grow and settle from the right edge they are fixed to, by the same amount in both directions: a bar stretched more in one
    direction than the other stretched its year and title with it */
-.archive-bars.has-active-archive-item .archive-bar:not(.is-active) {
-  opacity: 0.72;
-  transform: scale(0.97);
-}
-
-.archive-bars.has-active-archive-item .archive-bar:not(.is-active)::after {
-  background: rgb(var(--color-ink-rgb, 21 20 18) / 0.18);
-}
+/* (the other bars no longer fade or shade while one is hovered: every picture stays as it is) */
 
 .archive-bar {
   transform-origin: right center;
@@ -845,13 +838,7 @@ html:not([data-debug-nav-geometry="true"]) .debug-label {
 .archive-bar:focus-visible,
 .archive-bar.is-active {
   border-color: var(--color-line-strong);
-  transform: scale(1.04);
-}
-
-.archive-bar:hover::after,
-.archive-bar:focus-visible::after,
-.archive-bar.is-active::after {
-  background: rgb(var(--color-ink-rgb, 21 20 18) / 0.04);
+  transform: scale(1.012);
 }
 
 /* keyboard focus is shown by the focus ring alone: the strong border under it drew a second line */
@@ -1388,6 +1375,11 @@ html:not([data-debug-nav-geometry="true"]) .debug-label {
   justify-self: end;
   margin-left: 0;
   margin-right: var(--copy-gap);
+}
+
+/* the "01 / 07" step counter is not shown (Harini, 29 Nov) */
+.project-viewer .project-step {
+  display: none;
 }
 
 .project-step {

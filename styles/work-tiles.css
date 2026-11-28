@@ -172,7 +172,7 @@
 }
 
 .work-tile:focus-visible img {
-  transform: scale(1.03);
+  transform: scale(1.01);
 }
 
 .work-tile:focus-visible .work-num {
@@ -185,7 +185,7 @@
   }
 
   .work-tile:hover img {
-    transform: scale(1.03);
+    transform: scale(1.01);
   }
 
   .work-tile:hover .work-num {
@@ -709,4 +709,11 @@
   [data-tiles="sheet"] .work-row .work-title {
     font-size: var(--text-lg);
   }
+}
+
+/* the tile captions show only the title and the facts line: no number and no question line (Harini, 29 Nov). The question stays in
+   the markup, hidden, as the tile's accessible description. */
+.work-tile .work-num,
+.work-tile .work-line {
+  display: none;
 }

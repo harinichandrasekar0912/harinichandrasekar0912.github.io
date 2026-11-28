@@ -336,11 +336,27 @@
         item.blur();
       });
 
-      item.addEventListener("pointerenter", function () {
-        setActive(item);
-      });
+      /* the row (li) is the hover zone: it includes half the space above and below the bar, so moving to the next bar never passes
+         through a gap where neither is active. Only the part of the row under the bar counts (a short bar's row is wider than it). */
+      var row = item.parentElement;
 
-      item.addEventListener("pointerleave", function () {
+      function follow(event) {
+        if (event.pointerType === "touch") {
+          return;
+        }
+
+        if (event.clientX >= item.getBoundingClientRect().left) {
+          if (activeItem !== item) {
+            setActive(item);
+          }
+        } else {
+          clearActive(item);
+        }
+      }
+
+      row.addEventListener("pointerenter", follow);
+      row.addEventListener("pointermove", follow);
+      row.addEventListener("pointerleave", function () {
         clearActive(item);
       });
 
@@ -1049,7 +1065,7 @@
     initPlaceholderLinks();
     initViewportEdgeBlur();
     initTileImageFade();
-    initImageVignette();
+    /* the dark fade on pictures at the screen edges is off (Harini, 29 Nov: no shading or fading on the pictures at all) */
     initPlusDisc();
     initContactLinks();
     initThemeColour();
