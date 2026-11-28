@@ -1,4 +1,4 @@
-/* scripts/project-data.js (source e2f19d71098310b6), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-data.js (source c4695544897ae7b1), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 window.HariniProjectData = [
 {
@@ -428,7 +428,7 @@ ratio: 1.264
 id: "project-06",
 title: "beyond physical constraints",
 image: "assets/images/work/project-06/hero-1600.webp",
-alt: "Drawn ground and upper floor plans of The Black Cat, a bar in VRChat, beside an axonometric of its two floors: avatars gather at the bar, the booths, the mirrors and the gallery that looks down on the room.",
+alt: "A yellow 1920s tram marked Alexanderplatz Unter den Linden stops on a cobbled street in the 1920s Berlin Project in Second Life, with the Brandenburg Gate behind it and avatars in period clothes on the pavements.",
 summary: "If the reason for a staircase has gone, why is the staircase still there? Architecture Beyond Physical Constraints is my undergraduate dissertation for the Bachelor of Architecture at the School of Architecture and Planning, Anna University, Chennai. It asks which architectural rules persist in virtual worlds, where people can fly, teleport or pass through walls, and why. Three worlds that have run for years, the 1920s Berlin Project in Second Life, WesterosCraft in Minecraft and The Black Cat in VRChat, are read through one simple bypass test, a movement study, avatar counts, six design studies and a survey of 40 adults.",
 meta: "research, virtual environments · 2026 · documents and maps, movement study, avatar counts, design studies, survey · individual project, undergraduate dissertation",
 liveUrl: "",
@@ -496,7 +496,7 @@ ratio: 0.947
 },
 {
 heading: "eight lenses",
-body: "The hypothesis is partly supported: removing physical constraints does not remove architectural rules, but more of them become choices. After Jesse Schell, the findings are set out as eight lenses: the bypass, who else is here, inner contradiction, something to cling to, the illusion of freedom, the avatar's body, who holds the key, and used or read. The drawing is a small virtual hangout designed with them; it has not been built or tested. The fieldwork was short and I classified the evidence alone, so the next step is a design test with users.",
+body: "The hypothesis is partly supported: removing physical constraints does not remove architectural rules, but more of them become choices. After Jesse Schell, the findings are set out as eight lenses: the bypass, who else is here, inner contradiction, something to cling to, the illusion of freedom, the avatar's body, who holds the key, and used or read. The drawing is a small virtual hangout designed with them; it has not been built or tested. The fieldwork was short and I classified the evidence alone, so the next step is a design test with users. Cover picture: the 1920s Berlin Project in Second Life, by Jo Yardley, CC BY-SA 3.0.",
 image: "assets/images/work/project-06/panel-10.webp",
 alt: "A drawn axonometric of a small virtual hangout: an entrance path and a ramp to a raised platform, a round central gathering space, a tall landmark tower, a quiet room with walls, an open area and a dashed line marking the option to fly between spaces.",
 ratio: 1.803
