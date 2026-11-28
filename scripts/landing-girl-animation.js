@@ -322,6 +322,7 @@ var GA = (window.__landingGirl = window.__landingGirl || {});
     S.px = sc * dpr; S.scale = sc;
     S.visTop = -S.offsetY / sc; S.visBottom = (ch - S.offsetY) / sc;
     c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+    S.gen = (S.gen || 0) + 1; // (setting the size clears the canvas: the scene's unchanged-frame check starts again)
     return S;
   };
 
@@ -5114,7 +5115,7 @@ var GA = (window.__landingGirl = window.__landingGirl || {});
   };
 
   // ---------------------------------------------------------------- render
-  sc.render = function () {
+  function draw() {
     if (!sc.T || !sc.pose) return;
     var T = sc.T, girl = sc.girl, t = sc.tl, pose = sc.pose, W = S.W, G = S.groundY;
     var ctx = S.begin(sc.bg);
@@ -5165,7 +5166,96 @@ var GA = (window.__landingGirl = window.__landingGirl || {});
       ctx.fillStyle = '#d00'; ctx.font = 'bold 14px monospace';
       ctx.fillText('tl=' + t.toFixed(2) + '  ' + sc.mode + '/' + sc.state() + '  x=' + pose.x.toFixed(0) + '  W=' + W.toFixed(0), 10, 18);
     }
+  }
+
+  // ---------------------------------------------------------------- unchanged frames (round 12)
+  // While she is away or the stage is empty, a frame is often exactly the frame before (the floor specks, nothing moving). Such a frame is still
+  // worked out in full (every module runs as always: nothing about the timing or the state changes), but against a stand-in for the canvas that
+  // passes every state and path call through and holds back the calls that put pixels down. If the whole list of calls, with every argument,
+  // is the same as the one that drew what is on the canvas now (and the canvas has not been resized or cleared since), the pixels would come out
+  // the same: nothing is drawn and the canvas is left as it is. Otherwise the calls are played onto the canvas in their order (the same calls, so
+  // the same picture as before). Any argument that is an object (an image, a gradient, a path) makes a frame count as changed; a pixel read
+  // (getImageData) plays what was held back at once and lets the rest of the frame through untouched.
+  var PIXEL_OPS = { fill: 1, stroke: 1, fillRect: 1, strokeRect: 1, clearRect: 1, drawImage: 1, putImageData: 1, fillText: 1, strokeText: 1, drawFocusIfNeeded: 1 };
+  var PIXEL_READS = { getImageData: 1, reset: 1 };
+  var shown = { key: null, gen: -1, kept: 0, drawn: 0 }; // the call list that drew the canvas as it is now (null: unknown)
+
+  function stillCandidate() {
+    if (sc.reduced || sc.onlyGirl || sc.debug || !sc.T || !sc.pose || !S.ctx || typeof Proxy !== 'function') return false;
+    if (sc.mode !== 'away' && sc.state() !== 'empty') return false;
+    if (GA.dust && GA.dust.live && GA.dust.live()) return false;
+    // (only a guess at "nothing moves", to avoid listing frames that will surely differ: the list itself decides)
+    if (sc.heavyReady && sc.live && ((GA.thoughts && GA.thoughts.isActive && GA.thoughts.isActive(sc.tl)) || (GA.swirl && GA.swirl.isActive && GA.swirl.isActive(sc.tl)))) return false;
+    return true;
+  }
+
+  function primitive(v) {
+    var k = typeof v;
+    return v === null || k === 'number' || k === 'string' || k === 'boolean' || k === 'undefined';
+  }
+
+  // the stand-in: one per canvas context, its method wrappers made once (R holds the frame being listed)
+  var R = { real: null, stand: null, wraps: {}, log: [], parts: [], comparable: true, through: false };
+  function play(pixels) {
+    var real = R.real, log = R.log, i, e;
+    real.beginPath();
+    for (i = 0; i < log.length; i++) {
+      e = log[i];
+      if (e.px && !pixels) continue;
+      if (e.set) real[e.name] = e.value; else real[e.name].apply(real, e.args);
+    }
+  }
+  function wrapper(name, method) {
+    return function () {
+      var real = R.real, n = arguments.length, args = new Array(n), part = name + '(', i;
+      for (i = 0; i < n; i++) args[i] = arguments[i];
+      if (R.through) return method.apply(real, args);
+      if (PIXEL_READS[name]) { real.restore(); play(true); R.through = true; return method.apply(real, args); }
+      for (i = 0; i < n; i++) { if (!primitive(args[i])) R.comparable = false; part += (i ? ',' : '') + args[i]; }
+      R.parts.push(part + ')');
+      R.log.push({ name: name, args: args, px: PIXEL_OPS[name] === 1 });
+      return PIXEL_OPS[name] === 1 ? undefined : method.apply(real, args);
+    };
+  }
+  function standIn(real) {
+    if (R.real === real && R.stand) return R.stand;
+    R.real = real; R.wraps = {};
+    R.stand = new Proxy(real, {
+      get: function (target, name) {
+        var value = target[name];
+        if (typeof value !== 'function') return value;
+        return R.wraps[name] || (R.wraps[name] = wrapper(name, value));
+      },
+      set: function (target, name, value) {
+        if (!R.through) {
+          if (!primitive(value)) R.comparable = false;
+          R.parts.push(String(name) + '=' + value);
+          R.log.push({ set: true, name: name, value: value });
+        }
+        target[name] = value;
+        return true;
+      }
+    });
+    return R.stand;
+  }
+
+  sc.render = function () {
+    if (!stillCandidate()) { shown.key = null; draw(); return; }
+    var real = S.ctx, stand = standIn(real), key;
+    R.log = []; R.parts = []; R.comparable = true; R.through = false;
+    real.save();
+    S.ctx = stand;
+    try { draw(); }
+    catch (err) { S.ctx = real; if (!R.through) { real.restore(); play(true); } shown.key = null; throw err; }
+    S.ctx = real;
+    if (R.through) { shown.key = null; shown.drawn++; return; }
+    real.restore();
+    key = R.comparable ? R.parts.join('|') : null;
+    if (key !== null && key === shown.key && shown.gen === S.gen) { play(false); shown.kept++; return; } // the same picture: only the state is brought to where the frame leaves it
+    play(true);
+    shown.key = key; shown.gen = S.gen; shown.drawn++;
   };
+  sc.frameStats = function () { return { kept: shown.kept, drawn: shown.drawn }; };
 
   // ---------------------------------------------------------------- quality governor
   // Slow machines degrade gracefully, driven by the REAL frame cadence (rAF interval, which includes the raster cost the JS timer cannot see):
@@ -5215,6 +5305,7 @@ var GA = (window.__landingGirl = window.__landingGirl || {});
   // warmGPU(ctx, step, rect) which draws every variant they use, invisibly, into a few pixels; we spread it over the cheap walk-in frames.
   var WARM_MODS = ['swirl', 'fx'];
   function warmUp() {
+    shown.key = null; // (it may draw on the canvas between frames)
     var w = sc._warm;
     if (w.done || !S.ctx) return;
     var ctx = S.ctx, cv = S.canvas, pending = false;
@@ -5298,6 +5389,7 @@ var GA = (window.__landingGirl = window.__landingGirl || {});
         // second warm-up stage once the cloud exists: allocates/touches the sprite atlas and the entrance scratch canvas (the first GPU-accelerated
         // offscreen canvases) while she stands still, just before the first thought pops
         if (!sc._warm2 && sc.heavyReady && sc.live && sc.mode === 'loop' && sc.tl > c.turnFront1 + 0.1 && sc.tl < c.swirlStart) {
+          shown.key = null; // (it may draw on the canvas between frames)
           safe('warm2', function () {
             var th = GA.thoughts, cx2 = S.ctx;
             if (!th || !th.warmGPU || !cx2) { sc._warm2 = true; return; }

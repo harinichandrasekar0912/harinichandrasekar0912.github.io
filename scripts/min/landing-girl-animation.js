@@ -1,4 +1,4 @@
-/* scripts/landing-girl-animation.js (source dcea09000a91a2ff), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/landing-girl-animation.js (source 102ed35981e22d0f), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 "use strict";
 var GA = (window.__landingGirl = window.__landingGirl || {});
@@ -261,6 +261,7 @@ S.offsetY = exTop + (bandH - S.H * sc) / 2;
 S.px = sc * dpr; S.scale = sc;
 S.visTop = -S.offsetY / sc; S.visBottom = (ch - S.offsetY) / sc;
 c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+S.gen = (S.gen || 0) + 1;
 return S;
 };
 S.setQuality = function (q) {
@@ -4271,7 +4272,7 @@ if (t < c.walkOutEnd + 0.08) return 'walk-out';
 if (t < c.peekOut1 + 0.05) return 'peek';
 return 'empty';
 };
-sc.render = function () {
+function draw() {
 if (!sc.T || !sc.pose) return;
 var T = sc.T, girl = sc.girl, t = sc.tl, pose = sc.pose, W = S.W, G = S.groundY;
 var ctx = S.begin(sc.bg);
@@ -4320,7 +4321,81 @@ ctx.setTransform(1, 0, 0, 1, 0, 0);
 ctx.fillStyle = '#d00'; ctx.font = 'bold 14px monospace';
 ctx.fillText('tl=' + t.toFixed(2) + '  ' + sc.mode + '/' + sc.state() + '  x=' + pose.x.toFixed(0) + '  W=' + W.toFixed(0), 10, 18);
 }
+}
+var PIXEL_OPS = { fill: 1, stroke: 1, fillRect: 1, strokeRect: 1, clearRect: 1, drawImage: 1, putImageData: 1, fillText: 1, strokeText: 1, drawFocusIfNeeded: 1 };
+var PIXEL_READS = { getImageData: 1, reset: 1 };
+var shown = { key: null, gen: -1, kept: 0, drawn: 0 };
+function stillCandidate() {
+if (sc.reduced || sc.onlyGirl || sc.debug || !sc.T || !sc.pose || !S.ctx || typeof Proxy !== 'function') return false;
+if (sc.mode !== 'away' && sc.state() !== 'empty') return false;
+if (GA.dust && GA.dust.live && GA.dust.live()) return false;
+if (sc.heavyReady && sc.live && ((GA.thoughts && GA.thoughts.isActive && GA.thoughts.isActive(sc.tl)) || (GA.swirl && GA.swirl.isActive && GA.swirl.isActive(sc.tl)))) return false;
+return true;
+}
+function primitive(v) {
+var k = typeof v;
+return v === null || k === 'number' || k === 'string' || k === 'boolean' || k === 'undefined';
+}
+var R = { real: null, stand: null, wraps: {}, log: [], parts: [], comparable: true, through: false };
+function play(pixels) {
+var real = R.real, log = R.log, i, e;
+real.beginPath();
+for (i = 0; i < log.length; i++) {
+e = log[i];
+if (e.px && !pixels) continue;
+if (e.set) real[e.name] = e.value; else real[e.name].apply(real, e.args);
+}
+}
+function wrapper(name, method) {
+return function () {
+var real = R.real, n = arguments.length, args = new Array(n), part = name + '(', i;
+for (i = 0; i < n; i++) args[i] = arguments[i];
+if (R.through) return method.apply(real, args);
+if (PIXEL_READS[name]) { real.restore(); play(true); R.through = true; return method.apply(real, args); }
+for (i = 0; i < n; i++) { if (!primitive(args[i])) R.comparable = false; part += (i ? ',' : '') + args[i]; }
+R.parts.push(part + ')');
+R.log.push({ name: name, args: args, px: PIXEL_OPS[name] === 1 });
+return PIXEL_OPS[name] === 1 ? undefined : method.apply(real, args);
 };
+}
+function standIn(real) {
+if (R.real === real && R.stand) return R.stand;
+R.real = real; R.wraps = {};
+R.stand = new Proxy(real, {
+get: function (target, name) {
+var value = target[name];
+if (typeof value !== 'function') return value;
+return R.wraps[name] || (R.wraps[name] = wrapper(name, value));
+},
+set: function (target, name, value) {
+if (!R.through) {
+if (!primitive(value)) R.comparable = false;
+R.parts.push(String(name) + '=' + value);
+R.log.push({ set: true, name: name, value: value });
+}
+target[name] = value;
+return true;
+}
+});
+return R.stand;
+}
+sc.render = function () {
+if (!stillCandidate()) { shown.key = null; draw(); return; }
+var real = S.ctx, stand = standIn(real), key;
+R.log = []; R.parts = []; R.comparable = true; R.through = false;
+real.save();
+S.ctx = stand;
+try { draw(); }
+catch (err) { S.ctx = real; if (!R.through) { real.restore(); play(true); } shown.key = null; throw err; }
+S.ctx = real;
+if (R.through) { shown.key = null; shown.drawn++; return; }
+real.restore();
+key = R.comparable ? R.parts.join('|') : null;
+if (key !== null && key === shown.key && shown.gen === S.gen) { play(false); shown.kept++; return; }
+play(true);
+shown.key = key; shown.gen = S.gen; shown.drawn++;
+};
+sc.frameStats = function () { return { kept: shown.kept, drawn: shown.drawn }; };
 function govern(ts) {
 var g = sc._gov, d = g.prev ? (ts - g.prev) / (sc._n || 1) : 0, i;
 g.prev = ts;
@@ -4358,6 +4433,7 @@ return false;
 }
 var WARM_MODS = ['swirl', 'fx'];
 function warmUp() {
+shown.key = null;
 var w = sc._warm;
 if (w.done || !S.ctx) return;
 var ctx = S.ctx, cv = S.canvas, pending = false;
@@ -4426,6 +4502,7 @@ else if (GA.swirl && GA.swirl.prepare && !(GA.swirl.isReady && GA.swirl.isReady(
 sc.render();
 if (sc.heavyReady && sc.mode === 'loop' && sc.tl > c.walkInEnd - 0.7 && sc.tl < c.turnFront1 + 0.6) warmUp();
 if (!sc._warm2 && sc.heavyReady && sc.live && sc.mode === 'loop' && sc.tl > c.turnFront1 + 0.1 && sc.tl < c.swirlStart) {
+shown.key = null;
 safe('warm2', function () {
 var th = GA.thoughts, cx2 = S.ctx;
 if (!th || !th.warmGPU || !cx2) { sc._warm2 = true; return; }
