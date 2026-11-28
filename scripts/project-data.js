@@ -577,8 +577,8 @@
       id: "project-08",
       title: "reweaving ambattur",
       image: "assets/images/work/project-08/hero-1600.webp",
-      alt: "Isometric model of Ambattur and Athipet: thousands of small white buildings with green trees, amenities picked out in colour, Ambattur Lake curving along the left edge, and the urban park, flea market and elevated plaza labelled on the waterfront.",
-      summary: "Can a suburb built for industry become a fifteen minute neighbourhood? Reweaving Ambattur is an urban design study of Ambattur and Athipet, a former industrial suburb on Ambattur Lake in north west Chennai, made in the ninth semester studio and written up as a research paper with one co-author for the NASA India Research Conference. The neighbourhood already holds most of what daily life needs, but its amenities sit in the wrong places and its streets and lake edge are hard to walk. The proposal keeps its lake, its industry, its streets and its people, and reconnects them.",
+      alt: "Render of the elevated plaza's lake viewing terrace at sunset: people at a railing looking over Ambattur Lake, a curved bench and trees in silhouette against an orange sky.",
+      summary: "Can a suburb built for industry become a fifteen minute neighbourhood? Reweaving Ambattur is an urban design study of Ambattur and Athipet, a former industrial suburb on Ambattur Lake in north west Chennai, made by a group in the ninth semester studio. The neighbourhood already holds most of what daily life needs, but its amenities sit in the wrong places and its streets and lake edge are hard to walk. My part, worked out with one teammate, was four of the group's proposals: incubation blocks, people first streets, an urban park and an elevated plaza on the lake. The study is being written up as a research paper with one co-author for the NASA India Research Conference.",
       meta: "urban design, research paper · 2026 · site survey, mapping, revit · academic group project",
       panels: [
         {
@@ -586,46 +586,67 @@
           body: ""
         },
         {
-          heading: "a suburb built for production",
-          body: "Ambattur grew around one of the largest industrial estates in South India: 1,167 acres, about 2,000 units and 2 lakh workers. Its roads, bus routes and housing were laid out to serve industry. The study area, about 2.25 sq km, lies between Ambattur Lake on the west and the estate and arterial roads on the north and east. Over the last two decades its industrial land has turned into housing, offices and shops, plot by plot, without a plan.",
+          heading: "an industrial suburb on its lake",
+          body: "Ambattur grew around one of the largest industrial estates in South India, and its roads, bus routes and housing were laid out to serve industry. Ambattur Lake shrank from 692.83 acres in 1972 to 429.14 acres in 2016, nearly 40% lost to building around it. The group mapped land use, streets, transit, amenities, public life, safety and water, and layered every issue on one problem map (right). Ambattur is a latent fifteen minute neighbourhood: the ingredients exist, but they do not work together.",
           image: "assets/images/work/project-08/panel-02.webp",
-          alt: "Satellite map of west Chennai with the main roads in yellow: Ambattur Lake at top left, dense housing and the Ambattur Industrial Estate across the middle, with a scale bar and north arrow.",
-          ratio: 1.778
+          alt: "A satellite map of west Chennai with Ambattur Lake and the industrial estate, above four maps of the lake in 1972, 1991, 2005 and 2016 as it shrinks; beside them, the problem map with the site boundary in red, pedestrian conflict zones in blue, open drains in brown and a long legend.",
+          ratio: 1.579
         },
         {
-          heading: "a lake that lost ground",
-          body: "The lake changed with the town. Ambattur Lake measured 692.83 acres in 1972 and 429.14 acres in 2016: nearly 40% of it was lost to building around it. Open ground that once held rainwater was covered, and inadequately treated sewage still enters the lake. The four maps, 1972, 1991, 2005 and 2016, show the water shrinking as building closes in.",
+          heading: "my part: four proposals",
+          body: "Within the group's plan, my teammate and I took four proposals: incubation blocks, people first streets, an urban park and an elevated plaza on the lake. Each began as a principle sketch. Amenities placed within a fifteen minute walk of home; footpaths widened and protected, traffic slowed and junctions made safe; a green core on the lake that holds monsoon water; and a public deck over parking that links the lake and the city.",
           image: "assets/images/work/project-08/panel-03.webp",
-          alt: "Four maps of Ambattur Lake dated 1972, 1991, 2005 and 2016: blue water inside a dark red outline, with pink built land spreading across the later maps as the water shrinks.",
-          ratio: 1.413
-        },
-        {
-          heading: "one problem map, one plan",
-          body: "The study mapped land use, streets, transit, amenities, public life, walking, safety, water and open land, then layered every issue on one problem map. Ambattur is a latent fifteen minute neighbourhood: the amenities exist, but they sit in the wrong places, and only 5 of 12 mapped bus stops physically exist. Measured at an older person's walking pace, more than half of older people have no daily need within fifteen minutes. Right, the master plan of all sites: eight interventions on one framework, with Vanagaram Road as the main spine and the lake as a new public edge.",
-          image: "assets/images/work/project-08/panel-04.webp",
-          alt: "Left, the problem map: the site boundary in red over contours and streets, with pedestrian conflict zones in blue, open drains in brown, critical junctions, amenity gaps and a long legend. Right, the master plan as an exploded isometric: the street network above, labelled with the urban park, incubation blocks and pedestrian network, over a massing model of the whole neighbourhood with the elevated plaza on the lake.",
-          ratio: 1.724
+          alt: "Four line sketches with short texts: a mounded park draining to a pond with a raised walk, a public deck over ground parking with a tree rising through it and a bridge, a street grid with vacant plots turned into blocks with walking circles, and a truck street turned into a tree-lined street and junction network.",
+          ratio: 1.218
         },
         {
           heading: "incubation blocks",
-          body: "Small blocks are placed on reserved parks and public land inside the housing clusters, so that every home lies within a fifteen minute walk of daily needs. Each combines a park with rooms: some reserved for the cluster's measured needs, such as daycare, elder care, a clinic and local shops, the rest flexible and run by residents. The idea follows Bogotá's care blocks. The map shows the block sites, their walking catchments and the network that links them.",
-          image: "assets/images/work/project-08/panel-05.webp",
-          alt: "Plan of the neighbourhood beside the lake with the street network in olive brown, block sites marked by dark points inside shaded catchment circles, joined by red dotted lines.",
-          ratio: 0.986
+          body: "A fifteen minute walk is not the same distance for everyone: 1.2 km for an adult, 800 m for an older person. Measured at an older person's pace, more than half of older people had no daily need within fifteen minutes, and the map shades every home by the essentials it cannot reach. Seven small blocks sit on reserved parks and public land inside the housing clusters, each a park with rooms: some reserved for the cluster's measured needs, the rest flexible and run by residents, after Bogotá's care blocks. Below, the routes of an older woman, an older man and a parent with a pram, before and after.",
+          image: "assets/images/work/project-08/panel-04.webp",
+          alt: "A chart of the distance walked in fifteen minutes by an adult, a child, an older person and a wheelchair user, with the share lacking a daily need today and with the proposals; an isometric map with homes shaded brown by the essentials out of reach; a plan of the block sites with catchment circles joined by dotted lines; and three small maps comparing long existing routes with short proposed ones.",
+          ratio: 1.390
         },
         {
           heading: "people first streets",
-          body: "All 56.8 km of streets are sorted into ten types by movement, place and measured width. Each type gets measures checked against Indian footpath guidance and Chennai's policy for walking and cycling, and every new section fits the existing right of way, so no land is acquired. Vanagaram Road becomes a people first spine with continuous footpaths, covered drains, bus stops and protected crossings. Works are phased, from paint, posts and kerbs within 18 months to full reconstruction in three to five years.",
-          image: "assets/images/work/project-08/panel-06.webp",
-          alt: "Plan of the site boundary in red with every street coloured by type in shades of brown and grey, the lake at top left and the Chennai Bypass as a heavy black line on the east.",
-          ratio: 0.986
+          body: "Streets in Ambattur are connected for vehicles but poor for walking: of four main roads studied, only one has a footpath, and heavy vehicles share space with people. All 56.8 km of streets were sorted into ten types by movement, place and measured width. At the meeting of the Chennai Tiruvallur High Road and Vanagaram Road, twelve conflict points between walkers and vehicles are reduced to one with a four stage signal.",
+          image: "assets/images/work/project-08/panel-05.webp",
+          alt: "An isometric street network with heavy vehicle routes and circular sketches of people walking beside trucks and buses, next to a plan of every street coloured by type; below, a diagram of the main junction today with twelve conflict points and the proposed signal in four stages.",
+          ratio: 1.025
         },
         {
-          heading: "back to the lake",
-          body: "The lake edge becomes a continuous promenade with a floodable amphitheatre, wetlands that filter drain water and a footbridge that gives a safe crossing from the neighbourhood (above). Beside it, an 8.8 ha forest park turns flood prone low ground into a sponge for about 10,900 cubic metres, and a 500 m raised timber walk winds past 54 retained trees (below). Modelled on the same measure, older people without a daily need within fifteen minutes fall from 53% to 6%, and children from 35% to 1%. These gains are modelled, not measured: many proposals depend on agency consent and changes of use, and a fuller test needs residents' participation and monitoring.",
+          heading: "street by street, within the right of way",
+          body: "Each street type has a section and an isometric, today and proposed, checked against Indian footpath guidance and Chennai's policy for walking and cycling. Every new section fits the existing right of way, so no land is acquired: footpaths, cycle tracks and tree verges replace the earth shoulders where trucks park. Works are phased, from paint, a levelled slab and a hump within 18 months to a flush shared street in three to five years, shown on a 6 m residential street.",
+          image: "assets/images/work/project-08/panel-06.webp",
+          alt: "Three rows for the Chennai Tiruvallur High Road and two stretches of Vanagaram Road, each with an isometric and a section today and a section and an isometric proposed, with dimensions; below, three isometrics of a 6 m residential street: today, a quick tactical phase and the permanent shared street.",
+          ratio: 0.969
+        },
+        {
+          heading: "the urban park",
+          body: "A forest park of 8.8 ha on the lake edge turns flood prone low ground into a sponge: a retention pond, a detention lawn and four rainwater tanks hold about 10,900 cubic metres. Gardens for play, older people and co-working meet on the lawn, where all three age groups cross paths. A flea market and parking form a buffer between the park and the industrial estate, and give the waterfront vendors a proper place.",
           image: "assets/images/work/project-08/panel-07.webp",
-          alt: "Above, a sketch of a covered footbridge 6 m over a busy road, with stair towers, a ramp, a wheelchair user and the words \"a safe walkway towards the waterfront\". Below, a render of a raised timber walk on posts winding through trees, with three walkers, a small route plan, a section through the deck and notes on its length, height and junctions.",
-          ratio: 0.982
+          alt: "The master plan of the park with its pond, open air theatre, lawns, food court, a U shaped block around the flea market and the parking, with key figures; a row of four diagrams on the level difference, water flow, the buffer to industry and age groups; and an aerial isometric of the whole park.",
+          ratio: 1.006
+        },
+        {
+          heading: "inside the park",
+          body: "A 500 m raised timber walk winds through the park at 1.5 m above the lawns, passing 54 retained trees and easing down to the main walks at six junctions. Below, the boardwalk over the retention pond, the open air theatre, a shaded seating court and the covered flea market.",
+          image: "assets/images/work/project-08/panel-08.webp",
+          alt: "A render of the raised timber walk on posts winding through trees, with notes on its route, deck, height and junctions; below, four renders: a boardwalk and round deck over a pond, an open air theatre seen from above, stone seats under a timber pergola, and a covered market arcade.",
+          ratio: 1.454
+        },
+        {
+          heading: "the elevated plaza",
+          body: "Ambattur has no civic place on its lake, and cars park on its streets. The plaza is a public deck at +9.00 m over two levels of parking with 264 spaces, holding a library, a work garden, an amphitheatre, a lake viewing terrace, a play garden and a market terrace. A woven timber canopy and a lattice funnel with a tree rising through it mark the centre, and a bridge reaches the waterfront promenade.",
+          image: "assets/images/work/project-08/panel-09.webp",
+          alt: "The plaza plan with a circular canopy at its centre and gardens around it, beside an east to west and a north to south section through the deck, parking and the buildings behind, and two renders: a tree inside a lattice funnel, and seating under a woven timber canopy.",
+          ratio: 1.815
+        },
+        {
+          heading: "the rest of the group's plan",
+          body: "The other proposals in the group's plan were developed by other members of the group: active street edges, modular bus stops and last mile links, reused open land, a gradual transition for industrial land, and a reclaimed waterfront with a footbridge across the lake road. Together with the park and the plaza they form one public edge along the lake. Modelled on the same measure, older people without a daily need within fifteen minutes fall from 53% to 6%, and children from 35% to 1%. These gains are modelled, not measured: many proposals depend on agency consent and changes of use, and a fuller test needs residents' participation and monitoring.",
+          image: "assets/images/work/project-08/panel-10.webp",
+          alt: "The master plan of all sites as an exploded isometric, the street network above a massing model of the neighbourhood with the sites labelled; beside it, a sketch of a covered footbridge over the lake road, an exploded modular bus stop with labelled parts, and an aerial render of a landscaped court with a ribbed timber canopy beside industrial sheds.",
+          ratio: 1.515
         }
       ]
     },
