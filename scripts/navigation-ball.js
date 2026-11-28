@@ -1949,6 +1949,9 @@
       return ballDiameter() / 2;
     }
 
+    /* the ball's size does not change during a trip: measured once when it starts, so a contact frame does not read layout */
+    let tripBallRadius = 0;
+
     function setBallPosition(x, y) {
       ball.style.setProperty("--ball-x", x + "px");
       ball.style.setProperty("--ball-y", y + "px");
@@ -1973,7 +1976,7 @@
       const k = Math.sin(Math.PI * clamp(u, 0, 1));
       const short = 1 - amount * k;
 
-      setBallShape(1 + SQUASH_WIDEN * amount * k, short, 0, ballRadius() * (1 - short)); // x wider, y shorter, bottom on the surface
+      setBallShape(1 + SQUASH_WIDEN * amount * k, short, 0, (tripBallRadius || ballRadius()) * (1 - short)); // x wider, y shorter, bottom on the surface
     }
 
     function applyAirShape(vx, vy) {
@@ -1988,15 +1991,34 @@
       setBallShape(1 + s, 1 / Math.sqrt(1 + s), (Math.atan2(vy, vx) * 180) / Math.PI, 0); // along the velocity: longer; across it: thinner
     }
 
+    /* what setTimelineShadow last wrote (only it and resetTimelineShadow write these styles): a frame writes only what changed */
+    let shadowHeld = false;
+    let shadowOpacity = "";
+    let shadowTransform = "";
+
     function setTimelineShadow(opacity, scale) {
       if (!travelShadow) {
         return;
       }
 
-      travelShadow.style.animation = "none";
-      travelShadow.style.transition = "none";
-      travelShadow.style.opacity = String(clamp(opacity, 0, 1));
-      travelShadow.style.transform = "translateX(-50%) scaleX(" + clamp(scale, 0.5, 1.4) + ")";
+      const nextOpacity = String(clamp(opacity, 0, 1));
+      const nextTransform = "translateX(-50%) scaleX(" + clamp(scale, 0.5, 1.4) + ")";
+
+      if (!shadowHeld) {
+        travelShadow.style.animation = "none";
+        travelShadow.style.transition = "none";
+        shadowHeld = true;
+      }
+
+      if (nextOpacity !== shadowOpacity) {
+        travelShadow.style.opacity = nextOpacity;
+        shadowOpacity = nextOpacity;
+      }
+
+      if (nextTransform !== shadowTransform) {
+        travelShadow.style.transform = nextTransform;
+        shadowTransform = nextTransform;
+      }
     }
 
     function resetTimelineShadow() {
@@ -2008,6 +2030,9 @@
       travelShadow.style.transition = "";
       travelShadow.style.opacity = "";
       travelShadow.style.transform = "";
+      shadowHeld = false;
+      shadowOpacity = "";
+      shadowTransform = "";
     }
 
     function resetBallClasses() {
@@ -2654,6 +2679,8 @@
       const isPhone = isMobileViewport();
       const bounds = getSafeBounds({ allowFloor: targetId === "contact" });
       const radius = ballRadius();
+
+      tripBallRadius = radius;
       const z = tripBounceHeight(isPhone);
       // one gravity for everything in this trip (phones: calmer, like their bounces)
       const gravity = FLIGHT_GRAVITY / motionScale();
