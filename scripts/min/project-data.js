@@ -1,4 +1,4 @@
-/* scripts/project-data.js (source 27a3968667761bf5), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-data.js (source 10c49c9a959d8b99), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 window.HariniProjectData = [
 {
@@ -508,8 +508,8 @@ id: "project-07",
 title: "casa tranquilo",
 image: "assets/images/work/project-07/hero-1600.webp",
 alt: "Isometric view of Casa Tranquilo drawn in pale grey: a two-storey house under a tiled hip roof with a skylight over the courtyard, a swimming pool alongside and trees around the garden walls.",
-summary: "How much of a house can a set of drawings explain? Casa Tranquilo is a house in Goa, India, designed by DADO Architecture Studio, North Goa. After my internship at the studio, I produced its architectural drawings: two site plans, three floor plans, four sections, two elevations, an isometric view and an exploded axonometric view, thirteen drawings in all. DADO published the project on ArchDaily on 13 November 2026, with my drawings in the project gallery. The design of the house is the studio's; the drawings are mine.",
-meta: "architectural drawings, publication · 2026 · drawing set made after an internship at DADO Architecture Studio, published on ArchDaily",
+summary: "How much of a house can a set of drawings explain? Casa Tranquilo is a house in Goa, India, designed by DADO Architecture Studio, North Goa. I made its architectural drawings as freelance work for the studio: two site plans, three floor plans, four sections, two elevations, an isometric view and an exploded axonometric view, thirteen drawings in all. DADO published the project on ArchDaily on 13 November 2026, with my drawings in the project gallery. The design of the house is the studio's; the drawings are entirely mine.",
+meta: "architectural drawings, publication · 2026 · freelance drawing set for DADO Architecture Studio, published on ArchDaily",
 liveUrl: "https://www.archdaily.com/1188078/casa-tranquilo-dado",
 liveLabel: "see it on archdaily ↗",
 introLinks: [{ url: "https://www.archdaily.com/1188078/casa-tranquilo-dado", label: "see the publication on archdaily ↗" }],
@@ -616,8 +616,8 @@ id: "archive-hackathon",
 title: "cmda hackathon",
 image: "assets/images/archive/hackathon/hero-1600.webp",
 alt: "Coloured masterplan of a park beside the beach: tree groves, lawns, sports courts, a food court and a central fountain inside a square site, with the sand and the sea filling the right side.",
-summary: "What should a park by the sea give to the people who already gather there? A recreational park designed for the CMDA hackathon 2025, on East Coast Road in Palavakkam, a coastal suburb of Chennai known for its beach and its long standing fishing community. The area has easy pedestrian access and a living culture of informal street vending and public gathering. Inspired by that coastal identity, the park is laid out around a central gathering space that radiates outward like ripples in water.",
-meta: "landscape design, public space · 2025 · revit, photoshop · hackathon entry",
+summary: "What should a park by the sea give to the people who already gather there? A recreational park designed with one teammate for the CMDA hackathon 2023, on East Coast Road in Palavakkam, a coastal suburb of Chennai known for its beach and its long standing fishing community. The area has easy pedestrian access and a living culture of informal street vending and public gathering. Inspired by that coastal identity, the park is laid out around a central gathering space that radiates outward like ripples in water.",
+meta: "landscape design, public space · 2023 · revit, photoshop · hackathon entry, team of 2",
 panels: [
 {
 heading: "cmda hackathon",
@@ -841,7 +841,7 @@ title: "artworks",
 image: "assets/images/archive/artworks/hero-1600.webp",
 alt: "Detail of a mandala drawn in fine white line on black: rings of petals, triangles and small flowers around a dense centre.",
 summary: "What does the hand learn away from the drawing board? Drawings and a painting from my portfolio: a mandala built ring by ring, portrait studies in black and white, and flowers in bright paint.",
-meta: "drawing, painting · year to confirm · pencil, pen, paint · individual, personal work",
+meta: "drawing, painting · pencil, pen, paint · personal work",
 panels: [
 {
 heading: "artworks",
