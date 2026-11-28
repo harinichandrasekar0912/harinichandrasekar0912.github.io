@@ -1,4 +1,4 @@
-/* scripts/project-data.js (source 1d7708d786ae0949), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-data.js (source 959c8200e8cf3e6c), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 window.HariniProjectData = [
 {
@@ -612,134 +612,254 @@ ratio: 0.982
 ]
 },
 {
-id: "archive-01",
-title: "animation test",
-image: "assets/images/archive/archive-placeholder.svg",
-alt: "black and white archive placeholder for animation test",
-summary: "a small motion study prepared as an archive placeholder.",
+id: "archive-hackathon",
+title: "cmda hackathon",
+image: "assets/images/archive/hackathon/hero-1600.webp",
+alt: "Coloured masterplan of a park beside the beach: tree groves, lawns, sports courts, a food court and a central fountain inside a square site, with the sand and the sea filling the right side.",
+summary: "What should a park by the sea give to the people who already gather there? A recreational park designed for the CMDA hackathon 2025, on East Coast Road in Palavakkam, a coastal suburb of Chennai known for its beach and its long standing fishing community. The area has easy pedestrian access and a living culture of informal street vending and public gathering. Inspired by that coastal identity, the park is laid out around a central gathering space that radiates outward like ripples in water.",
+meta: "landscape design, public space · 2025 · revit, photoshop · hackathon entry",
 panels: [
 {
-heading: "title / introduction",
-body: "A compact note for a secondary animation experiment."
+heading: "cmda hackathon",
+body: ""
 },
 {
-heading: "context",
-body: "Use this panel for the prompt, tools, and constraints.",
-ratio: 1
+heading: "a park like ripples",
+body: "A musical fountain with seating sits at the centre, with tree groves, lawn seating, a children's play area and an open air theatre around it. Sport keeps to the inland edge, a food court takes the corner nearest the beach, and a club house, a library, a yoga and open gym court and a second open air theatre fill the rest. Below, the long drawing from the sheet, with a woven lattice canopy and small pavilions along the park's edge.",
+image: "assets/images/archive/hackathon/panel-02.webp",
+alt: "The coloured masterplan of the park with the beach and the sea to the right, above a long drawing of the park's edge: a boundary wall, a woven lattice canopy dipping down to the ground, small pavilions with benches, and rows of bare trees behind.",
+ratio: 1.077
 },
 {
-heading: "concept / process",
-body: "Process frames and small iterations can sit here later.",
-ratio: 1
-},
-{
-heading: "drawings / diagrams",
-body: "Place storyboard fragments, sketches, or timing diagrams here.",
-ratio: 1
-},
-{
-heading: "renders / outcome",
-body: "The final clip or still sequence can close this archive entry.",
-ratio: 1
+heading: "the plan in line",
+body: "The same masterplan as a line drawing, before colour: the paths, courts, seating, play equipment and the stepped edges of the fountain, set among the surrounding streets.",
+image: "assets/images/archive/hackathon/panel-03.webp",
+alt: "Black and white line drawing of the park masterplan within its street blocks: a square site with a food court of tables in one corner, sports courts along one side, a stepped fountain at the centre, a play area, lawns with hexagonal seating, a library and two theatres.",
+ratio: 1.018
 }
 ]
 },
 {
-id: "archive-02",
-title: "spatial sketch set",
-image: "assets/images/archive/archive-placeholder.svg",
-alt: "black and white archive placeholder for spatial sketch set",
-summary: "a restrained placeholder for a set of spatial sketches.",
+id: "archive-apartment",
+title: "apartment design",
+image: "assets/images/archive/apartment/hero-1600.webp",
+alt: "Render of a five storey apartment complex in pale stone: stacked blocks with deep balconies on slender columns, a planted court under the raised floors, a stone boundary wall and a lawn in front.",
+summary: "How do you make homes that stay interesting long after move in? A housing complex for the high income group on a site of roughly three acres on Mount Poonamallee Road in Porur, Chennai, made in the fifth semester architecture studio. Two blocks of homes sit deep in the site on either side of an axis set by two old trees, joined above by a bridge volume, with shared courts and breakout terraces at the heart and a compact office on the street.",
+meta: "housing, architectural design · 2024 · revit · individual project",
 panels: [
 {
-heading: "title / introduction",
-body: "A short opening line can identify the sketch set."
+heading: "apartment design",
+body: ""
 },
 {
-heading: "context",
-body: "Use this for where the sketches came from and what they tested.",
-ratio: 1
+heading: "the site and its trees",
+body: "The site lies on Mount Poonamallee Road in a mixed residential precinct, with strong visibility. One quarter of the frontage holds a compact office to animate the street, and the homes sit deeper in the site for privacy, light and air. Above, the masterplan at ground level; below, the context model with the project picked out in colour.",
+image: "assets/images/archive/apartment/panel-02.webp",
+alt: "Above, the ground level masterplan: an irregular site on Mount Poonamallee Road with an office near the entrance, two residential blocks around courts, a pool, a badminton court, an outdoor play area and trees. Below, a white context model of the surrounding neighbourhood with the project in dark pink.",
+ratio: 1.177
 },
 {
-heading: "concept / process",
-body: "Later, this can collect a few crisp process fragments.",
-ratio: 1
+heading: "two blocks on one axis",
+body: "The line between two existing trees became the axis that shapes views, shade and breezes. Two blocks of homes were set on either side of it, voids were carved for a central court and stacked terraces, and push and pull moves broke down the bulk. A bridge volume joins the blocks at the upper levels and shades an undercroft for people on foot.",
+image: "assets/images/archive/apartment/panel-03.webp",
+alt: "Nine small massing diagrams joined by arrows: two plain blocks beside two trees are split, stepped, carved with courts and terraces, and finally joined by a bridge across the top.",
+ratio: 1.297
 },
 {
-heading: "drawings / diagrams",
-body: "Drawings and scans can be arranged here.",
-ratio: 1
+heading: "one to four bedrooms",
+body: "Five unit types, from two one bedroom layouts to a four bedroom home of 140 sq m, shown as cut isometrics. Beside them, the floor plans at the third and fifth levels, where the bridge joins the two blocks, and the east west section through both blocks, the courts and the basement parking.",
+image: "assets/images/archive/apartment/panel-04.webp",
+alt: "Left, five cut isometric views of apartments stacked in a column. Right, two floor plans with units tinted in shades of pink and grey around open courts, and a long section through two blocks of five storeys with stair cores, a basement with cars, people and pink trees.",
+ratio: 1.024
 },
 {
-heading: "renders / outcome",
-body: "A final selected frame or image group can close the entry.",
-ratio: 1
+heading: "a frame that keeps the ground open",
+body: "A regular RCC column and beam grid keeps spans even and plans flexible, and pretensioned floor slabs widen the spans to open up interiors and lobbies. The bridge rests on deeper transfer members at the connection bays, so the ground stays as open as possible, and stair and lift cores on the axis give lateral stability. Left, the court beneath the raised floors.",
+image: "assets/images/archive/apartment/panel-05.webp",
+alt: "Left, a render of a planted court beneath raised apartment floors on tall slender columns, with balconies and a tree. Right, an isometric of the structural grid of columns and floor plates, and the column layout with its grid spacing.",
+ratio: 1.825
+},
+{
+heading: "terraces and courts",
+body: "Breakout terraces and a central court make daily life social and visible. Walkways with jaali screens look down into the planted court; below, the garden court, a path under the blocks and a living room.",
+image: "assets/images/archive/apartment/panel-06.webp",
+alt: "Above, a render looking into a planted court framed by four floors of open walkways with railings, stone walls and jaali screens, with residents walking and talking. Below, three smaller renders: a garden court with a fountain, a paved path beside a brick wall under the blocks, and a living room with a swing and a family.",
+ratio: 1.134
 }
 ]
 },
 {
-id: "archive-03",
-title: "material study",
-image: "assets/images/archive/archive-placeholder.svg",
-alt: "black and white archive placeholder for material study",
-summary: "a small archive study for material, texture, and surface.",
+id: "archive-school",
+title: "school design",
+image: "assets/images/archive/school/hero-1600.webp",
+alt: "Render of a low elementary school in pale stone behind a lawn: a wide entrance with broad steps under a thin overhanging roof, two storey classroom blocks behind, mature trees, children on the grass and a curving drive with a car.",
+summary: "Can a school grow with its children, from small groups to the whole school? An elementary school on OMR at Sholinganallur, Chennai, for a community of IT families, following an International Baccalaureate brief from kindergarten to grade five with dedicated labs. The plan bends around a grove of mature trees: the admin block sits at the front for clear access and security, the classrooms sit behind around two courtyards, and shaded play areas keep children outdoors through the day.",
+meta: "school, architectural design · 2024 · revit · individual project",
 panels: [
 {
-heading: "title / introduction",
-body: "A minimal description can replace this placeholder."
+heading: "school design",
+body: ""
 },
 {
-heading: "context",
-body: "Add the material question and study conditions here.",
-ratio: 1
+heading: "kept trees and a safe front",
+body: "The existing trees are kept and the first moves bend the plan around them. An admin block forms the front edge on the expressway and sets a safe gate; the classroom blocks sit behind and step to frame two courtyards, one for kindergarten and one for primary, and the north east grove opens out as a protected play field. Below, the masterplan at ground level and the context model.",
+image: "assets/images/archive/school/panel-02.webp",
+alt: "Two rows of massing diagrams joined by arrows, showing a block bending around a group of trees and breaking into stepped wings. Below, the ground level masterplan beside Rajiv Gandhi Expressway, with classrooms around two courts and trees to the north east, and a white context model with the school in pink.",
+ratio: 1.655
 },
 {
-heading: "concept / process",
-body: "Use this panel for test logic and iteration notes.",
-ratio: 1
+heading: "classrooms that grow with the child",
+body: "Each age group has its own classroom layout, from pre KG to grades four and five. Clerestory bands bring soft top light, overhangs and orientation limit glare and heat, and cross ventilation keeps the air fresh. Spaces move from small groups to the classroom to the shared courts, so confidence and independence build over time.",
+image: "assets/images/archive/school/panel-03.webp",
+alt: "Left, four cut isometric classrooms with different furniture layouts. Middle, three renders: a classroom with round tables and a green wall, children sitting in a shaded open room, and a gallery overlooking a sports court. Right, the exploded isometric of the school, its upper floor above the ground floor with its two courtyards and trees.",
+ratio: 1.592
 },
 {
-heading: "drawings / diagrams",
-body: "Diagrams, close studies, and fragments can sit here.",
-ratio: 1
-},
-{
-heading: "renders / outcome",
-body: "Resolved images and a short note can close the study.",
-ratio: 1
+heading: "courtyards and the grove",
+body: "Courtyards and shaded play areas stitch the blocks together and keep children outdoors through the day. Left, the play court under the overhang; right, the grove with seats around the trees. Below, the section through the longer axis.",
+image: "assets/images/archive/school/panel-04.webp",
+alt: "Two renders above: a play court with swings and slides under a deep concrete overhang, and a grassy grove with curved timber benches around trees. Below, a long section through the two storey classroom wings and the lower front block, with pink trees.",
+ratio: 1.820
 }
 ]
 },
 {
-id: "archive-04",
-title: "process fragment",
-image: "assets/images/archive/archive-placeholder.svg",
-alt: "black and white archive placeholder for process fragment",
-summary: "a compact process fragment prepared for future detail.",
+id: "archive-lighting",
+title: "lighting design",
+image: "assets/images/archive/lighting/hero-1600.webp",
+alt: "Render of a boutique interior: a timber grid partition holding clothes and small mirrors, a stone clad wall lit by a hidden strip of light, a ring shaped chandelier, a timber counter and two people among the clothes racks.",
+summary: "How should light sit in a small shop? Lighting design and detailed drawings for a women's boutique: a floor plan, an electrical layout, two sections and a render. The lights are planned around what each part of the shop holds, with clusters of pendant lights over the displays and light along the edges of a lowered ceiling.",
+meta: "lighting design, interior detailing · 2024 · autocad · individual, academic project",
 panels: [
 {
-heading: "title / introduction",
-body: "This can become a short note on a smaller process artifact."
+heading: "lighting design",
+body: ""
 },
 {
-heading: "context",
-body: "Add source, brief, and timing context here.",
-ratio: 1
+heading: "plan, lights and sections",
+body: "Ethnic and formal wear line the walls, a long shoe display runs down the middle, and trial rooms, a measuring area and a designer space sit to one side, with a waiting area by the reception. The electrical layout places every light point and its wiring over the same plan. The two sections show the lowered ceiling and the pendant lights hanging over the displays.",
+image: "assets/images/archive/lighting/panel-02.webp",
+alt: "Four drawings on textured paper: the boutique floor plan with clothes racks, a shoe display, trial rooms and a waiting area; the electrical layout with red light points and orange dashed wiring; and two long sections with a lowered ceiling, clusters of red pendant lights, clothes rails and dress forms.",
+ratio: 1.779
+}
+]
 },
 {
-heading: "concept / process",
-body: "A focused sequence of decisions can be shown here.",
-ratio: 1
+id: "archive-rurals",
+title: "maramangalam",
+image: "assets/images/archive/rurals/hero-1600.webp",
+alt: "A documentation sheet for Maramangalam: maps of Tamil Nadu and Salem district, a contour map of the village along its roads, a ring diagram of distances to Yercaud and Salem, small sketches of transport, a sketch of a couple beside the story of the village's founding, and along the bottom an ink strip of the migration and first settlement, signed with the village name in script.",
+summary: "How does a hill village arrange itself around its slope, its crops and its gods? A rural settlement documentation of Maramangalam, a village of the Malaiyali hill people in the Shevaroy hills near Yercaud, Salem district, Tamil Nadu, said to have begun with one couple who came, settled and farmed here. The sheets record its landscape, livelihoods, houses, temples and gathering places, from village maps down to measured houses, and end with two small proposals drawn from what was found.",
+meta: "rural documentation, settlement study · 2024 · site survey, measured drawings, hand sketches · academic group project",
+panels: [
+{
+heading: "maramangalam",
+body: ""
 },
 {
-heading: "drawings / diagrams",
-body: "Process drawings or structural diagrams can fill this panel.",
-ratio: 1
+heading: "on the high ground",
+body: "Maramangalam is cold like Yercaud: summers are relatively hot, winters cool with fog or rain. Rain comes in a ten day stretch in June and fills the lowest ground, so houses keep to the higher ground and the low, wetter land is farmed. The terrain models show the settlement, the seasonal winds and the flood points, and the sun path shows why the houses turn to the south for warmth.",
+image: "assets/images/archive/rurals/panel-02.webp",
+alt: "A sun path dome over a cluster of white blocks; two grey terrain models with white arrows for the winter and summer winds; a large terrain model with green farmland on the lower slopes and the houses clustered higher up; a smaller model with the low ground shaded blue as flood points; and twelve circled sketches of local plants, from jackfruit and silver oak to marigold.",
+ratio: 1.306
 },
 {
-heading: "renders / outcome",
-body: "Use the closing panel for a selected outcome or reflection.",
-ratio: 1
+heading: "flowers, food and a shared purse",
+body: "Floriculture is the main income, with marigold, jasmine and rose, and crops are rotated to follow the rains; most families grow their own food, a habit traced back to a famine in the 1950s. The women keep a circular savings group and lend money to each other without interest. Work shapes the houses too: a shop opens straight off the living space, and a blacksmith forges right behind his house.",
+image: "assets/images/archive/rurals/panel-03.webp",
+alt: "Top: a crop rotation diagram stacking marigold, paddy and coffee fields with sowing and harvest charts, an exploded sketch of a household's food cycle with cattle, crops and a house, and sketches of villagers gathering bamboo rice and wild yams. Middle: a circle of women seated on the ground around a ledger, hands joined around a table of money, and a sketch of a blacksmith's open forge beside his house. Bottom: a shop with a corrugated roof, and two plans coloured by use, the shop house and the blacksmith's house.",
+ratio: 1.161
+},
+{
+heading: "a house on the slope",
+body: "Houses sit on cut and filled ground, with a thinnai at the front where most of the day is spent, a goat shelter, a chicken coop and, on larger plots, a kitchenette outside for warmth in the cold. One family's brick and Mangalore tile house was replaced by a cement house, and its rubble ground had to be levelled for the deeper foundations. The oldest measured house, about 60 years old, has mud walls on a stone foundation, and its thatch is now covered with tarp.",
+image: "assets/images/archive/rurals/panel-04.webp",
+alt: "An isometric of a white house with its pitched roof lifted off, a thinnai at the front, a yard, a goat shelter and a chicken coop; a sketch of a small tiled house on rough ground turning into a boxy cement house on a raised stone plinth; a rendered section of a thatched mud house with a woman standing inside; and an exploded sketch of the same house, its conical thatch frame lifted above mud walls on a stone foundation.",
+ratio: 1.473
+},
+{
+heading: "measured houses",
+body: "One measured house is built of stone in mud mortar with lime plaster, painted blue because the colour is available locally, under a Mangalore tile roof framed in three timbers: eucalyptus, jackfruit and silver oak. Its walls take in the day's heat and give it back at night. Another sits on ground with a natural edge that makes a front yard for goats, and has swapped its Mangalore tiles for cement asbestos sheet over the old timber frame, with the roof carried over the thinnai for shade.",
+image: "assets/images/archive/rurals/panel-05.webp",
+alt: "Top: a section through a blue house set in a misty pine forest, its yard edged by a low stone wall, and an exploded render of a tiled house with the roof and its timber frame lifted off. Bottom: the elevation of a blue house with a tiled roof, its section showing stone walls under a pitched roof, and the elevation of a longer blue house with a sheet roof and a woman at the door.",
+ratio: 1.794
+},
+{
+heading: "temples and gathering places",
+body: "Village life gathers at a few points: the bus stop in the morning, the school junction, and the porch of the Ganesha temple, where the women's group and the panchayat meet. Five temples stand in the village; the Murugan temple sits high above the main road, so people pray from the road while the priest climbs up each day, and a new Mariamman temple is being built with materials brought from Salem. Once a year the five day thiruvizha carries the goddess in procession from the Mariamman temple to the Vadakumalaiyan temple.",
+image: "assets/images/archive/rurals/panel-06.webp",
+alt: "A long map of the village road with coloured rings marking the bus stop, the school junction and the temple gathering space; a sketch section of the slope up to the Murugan temple with a figure praying from the road below; sketches of the Ganesha temple porch and of a carved temple tower; the old Mariamman temple beside the new one rising in scaffolding; and festival sketches of food stalls, the goddess's chariot, a pot breaking game and a lamp offering.",
+ratio: 1.289
+},
+{
+heading: "a porch for the village",
+body: "Government rooms for the women's group and the panchayat stand in the main settlement and a government wedding hall stays unused, but people still meet on the airy porch of the Ganesha temple and hold weddings at home. The proposal gives the village a porch of its own on the site of the old Mariamman temple near the school: an open hall for weddings and feasts, a dining space for the school's midday meal, a sunken place for the panchayat and the existing volleyball court, redeveloped. A second proposal turns the bus stop to face the main road, with more room and separate bike parking.",
+image: "assets/images/archive/rurals/panel-07.webp",
+alt: "An aerial render of the proposal: a hall with a dark pitched roof, an open court, a sunken square and long low buildings among trees; a second aerial view and a view out from under an open pillared roof; a coloured zoning plan beside the road; a sketch of people seated on the Ganesha temple porch; and a sketch of the new bus stop on a village road lined with poles and trees.",
+ratio: 1.814
+}
+]
+},
+{
+id: "archive-residence",
+title: "residence design",
+image: "assets/images/archive/residence/hero-1600.webp",
+alt: "Render of a three storey villa in pale stone with planted railings on every level: a timber deck with loungers and tall glazing on the first floor, an infinity pool in front and a stepped back top floor.",
+summary: "How can a family home bring people together and still give each person room to withdraw? A villa in Besant Nagar, Chennai, for a family of five, facing the coast and its long views. The house is set back from the street behind a quiet green forecourt; life gathers in a double height living space, the first floor opens to a shaded verandah with an infinity pool, and the top floor steps back to hold the parents' suite.",
+meta: "residential design, villa · 2023 · individual project",
+panels: [
+{
+heading: "residence design",
+body: ""
+},
+{
+heading: "set back from the street",
+body: "The volume moves away from the street to form a deep forecourt and a buffer. Three stacked levels set a clear vertical order with a double height cut at the ground; the first floor pushes out to form a verandah and pool terrace facing the sea, and the top floor retreats to reduce bulk and keep privacy and quiet. The massing steps, the parti diagram, the ground level plan and the long section.",
+image: "assets/images/archive/residence/panel-02.webp",
+alt: "Above, four massing diagrams of a block stepping back in three levels, a parti diagram of stacked bands around a stair, and the ground level plan with living, dining, kitchen, a garage for two cars and a round fountain in the forecourt. Below, the long section through the house and its terraces, with pink trees.",
+ratio: 1.747
+},
+{
+heading: "a double height heart",
+body: "Life gathers in a double height living space that flows to the dining and kitchen. A generous stair rises to the children's rooms, which overlook this heart. Below, the section through the shorter axis.",
+image: "assets/images/archive/residence/panel-03.webp",
+alt: "Two interior renders above: a tall brick stairwell with glass pendant lights and a bridge across it, and a living room under a high clerestory with a sofa and a television wall. Below, a cross section through three floors and a roof terrace, with people in every room.",
+ratio: 1.138
+},
+{
+heading: "privacy rises with height",
+body: "Stacked bands rise from the open ground to the family level and a secluded parents' realm, with the sea held as a steady horizon. The ground plane is open for daily life, and privacy increases with height, so family life stays close yet unforced. Right, a covered sit out and the forecourt with its fountain.",
+image: "assets/images/archive/residence/panel-04.webp",
+alt: "Left, an exploded isometric of the villa in three layers: the walled garden and ground floor, the first floor with its pool, and the stepped back top floor. Right, two renders: a covered sit out with folding timber doors beside planting, and the stone fountain in the forecourt in front of the house, with an older man walking.",
+ratio: 1.248
+}
+]
+},
+{
+id: "archive-artworks",
+title: "artworks",
+image: "assets/images/archive/artworks/hero-1600.webp",
+alt: "Detail of a mandala drawn in fine white line on black: rings of petals, triangles and small flowers around a dense centre.",
+summary: "What does the hand learn away from the drawing board? Drawings and a painting from my portfolio: a mandala built ring by ring, portrait studies in black and white, and flowers in bright paint.",
+meta: "drawing, painting · year to confirm · pencil, pen, paint · individual, personal work",
+panels: [
+{
+heading: "artworks",
+body: ""
+},
+{
+heading: "portrait studies",
+body: "Four portrait studies, worked from soft graded shading to dense dark fills. In the last, two faces sit side by side and one of them is drawn in colour.",
+image: "assets/images/archive/artworks/panel-02.webp",
+alt: "Four drawn portraits: a young woman in a dark beret looking back over her shoulder, a man with tousled hair holding the neck of a guitar, a young man in a dark jacket over a dotted shirt, and a man and a woman side by side, her face drawn in colour.",
+ratio: 1.176
+},
+{
+heading: "flowers in paint",
+body: "A painting of flowers on a dark branch: yellow, pink and deep red blooms with two buds, against a soft, mottled ground.",
+image: "assets/images/archive/artworks/panel-03.webp",
+alt: "Painting of yellow, pink and deep red flowers with green leaves, a pink bud and a blue bud on a dark branch, set against a pale, mottled background.",
+ratio: 0.988
 }
 ]
 }
