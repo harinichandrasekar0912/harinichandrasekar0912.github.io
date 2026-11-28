@@ -1,4 +1,4 @@
-/* scripts/work-tiles.js (source 6e363390b4bbbcd4), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/work-tiles.js (source 8e3fb605faa0a488), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 "use strict";
 var html = document.documentElement;
@@ -19,8 +19,8 @@ return null;
 }
 return (element.closest && element.closest(".work-tile-media")) || (element.querySelector && element.querySelector(".work-tile-media"));
 }
-function fixedEdge(picture) {
-var rect = picture.getBoundingClientRect();
+function fixedEdge(picture, knownRect) {
+var rect = knownRect || picture.getBoundingClientRect();
 var width = html.clientWidth;
 var atLeft = rect.left <= 0.5;
 var atRight = rect.right >= width - 0.5;
@@ -50,7 +50,7 @@ if (!power || reducedMotion.matches || !picture.animate) {
 return;
 }
 var rect = picture.getBoundingClientRect();
-var edge = layout() === "sheet" ? "none" : fixedEdge(picture);
+var edge = layout() === "sheet" ? "none" : fixedEdge(picture, rect);
 var dip = (html.clientWidth < 768 ? 3 : 4.5) * power;
 var frames;
 if (edge === "none") {
@@ -61,9 +61,10 @@ return { offset: SPRING_AT[index], transform: "translateY(" + (share * dip * 0.6
 var degrees = (Math.atan(dip / Math.max(1, rect.width)) * 180) / Math.PI * (edge === "left" ? 1 : -1);
 var origin = edge === "left" ? "0% 50%" : "100% 50%";
 frames = SPRING.map(function (share, index) {
-return { offset: SPRING_AT[index], transform: "rotate(" + (share * degrees).toFixed(4) + "deg)", transformOrigin: origin, easing: "ease-in-out" };
+return { offset: SPRING_AT[index], transform: "rotate(" + (share * degrees).toFixed(4) + "deg)", easing: "ease-in-out" };
 });
 }
+picture.style.transformOrigin = edge === "none" ? "" : origin;
 if (picture._flex) {
 picture._flex.cancel();
 }

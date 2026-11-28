@@ -40,8 +40,8 @@
   }
 
   /* the screen edge a picture hangs from: "left", "right", or "none" (a sheet frame, or one touching both edges) */
-  function fixedEdge(picture) {
-    var rect = picture.getBoundingClientRect();
+  function fixedEdge(picture, knownRect) {
+    var rect = knownRect || picture.getBoundingClientRect();
     var width = html.clientWidth;
     var atLeft = rect.left <= 0.5;
     var atRight = rect.right >= width - 0.5;
@@ -82,7 +82,7 @@
 
     var rect = picture.getBoundingClientRect();
     /* a sheet frame is butted against its neighbour: it sinks as a whole (turning about the screen edge would open the seam) */
-    var edge = layout() === "sheet" ? "none" : fixedEdge(picture);
+    var edge = layout() === "sheet" ? "none" : fixedEdge(picture, rect);
     var dip = (html.clientWidth < 768 ? 3 : 4.5) * power; // px at the free tip
     var frames;
 
@@ -95,9 +95,14 @@
       var origin = edge === "left" ? "0% 50%" : "100% 50%";
 
       frames = SPRING.map(function (share, index) {
-        return { offset: SPRING_AT[index], transform: "rotate(" + (share * degrees).toFixed(4) + "deg)", transformOrigin: origin, easing: "ease-in-out" };
+        return { offset: SPRING_AT[index], transform: "rotate(" + (share * degrees).toFixed(4) + "deg)", easing: "ease-in-out" };
       });
     }
+
+    /* the turning edge is set on the element, not in the keyframes: an animation of transform alone runs on the compositor (a keyframed
+       transform-origin would keep it on the main thread). The picture has no other transform, so the origin left behind changes nothing;
+       a sinking sheet frame (translate only) does not depend on it. */
+    picture.style.transformOrigin = edge === "none" ? "" : origin;
 
     if (picture._flex) {
       picture._flex.cancel();
