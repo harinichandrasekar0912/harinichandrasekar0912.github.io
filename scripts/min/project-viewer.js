@@ -1,4 +1,4 @@
-/* scripts/project-viewer.js (source c46eb43579b7462d), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-viewer.js (source fdaf8567ac2858dc), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 function clamp(value, min, max) {
@@ -388,6 +388,7 @@ clone.style.borderRadius = cornerRadius(tileBox(trigger));
 applyBox(clone, rect);
 cloneImage.style.filter = tileFilter(trigger);
 cloneImage.src = sourceImage ? sourceImage.currentSrc || sourceImage.src : project.image;
+cloneImage.style.objectPosition = sourceImage ? window.getComputedStyle(sourceImage).objectPosition : "";
 cloneImage.alt = "";
 cloneImage.decoding = "async";
 clone.appendChild(cloneImage);
@@ -1010,6 +1011,7 @@ document.body.classList.remove("is-project-open", "is-project-dark", "is-project
 disconnectPanelObserver();
 frame.style.cssText = "";
 hero.style.filter = "";
+hero.style.objectPosition = "";
 applyShift(0);
 var closedProject = activeProject;
 unmountPanels();
@@ -1076,6 +1078,11 @@ return;
 }
 }
 var tileRect = activeTrigger ? tileBox(activeTrigger).getBoundingClientRect() : from;
+var tileImage = activeTrigger ? activeTrigger.querySelector("img") : null;
+var shrinkImage = shrinker.querySelector("img");
+if (tileImage && shrinkImage) {
+shrinkImage.style.objectPosition = window.getComputedStyle(tileImage).objectPosition;
+}
 viewer.classList.add("is-shrinking");
 viewer.classList.remove("is-expanded");
 await flyBetween(shrinker, from, tileRect, closeFlightDuration(), {

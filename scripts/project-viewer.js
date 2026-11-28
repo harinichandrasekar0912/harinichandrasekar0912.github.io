@@ -512,6 +512,8 @@
       applyBox(clone, rect);
       cloneImage.style.filter = tileFilter(trigger);
       cloneImage.src = sourceImage ? sourceImage.currentSrc || sourceImage.src : project.image;
+      /* a bar can show one part of its picture (object-position in its markup): the clone starts from that same part */
+      cloneImage.style.objectPosition = sourceImage ? window.getComputedStyle(sourceImage).objectPosition : "";
       cloneImage.alt = "";
       cloneImage.decoding = "async";
       clone.appendChild(cloneImage);
@@ -1325,6 +1327,7 @@
       disconnectPanelObserver();
       frame.style.cssText = "";
       hero.style.filter = "";
+      hero.style.objectPosition = "";
       applyShift(0);
       var closedProject = activeProject;
       unmountPanels();
@@ -1414,6 +1417,13 @@
       }
 
       var tileRect = activeTrigger ? tileBox(activeTrigger).getBoundingClientRect() : from;
+      var tileImage = activeTrigger ? activeTrigger.querySelector("img") : null;
+      var shrinkImage = shrinker.querySelector("img");
+
+      /* ...and shrinks back onto the same part of the picture the bar shows */
+      if (tileImage && shrinkImage) {
+        shrinkImage.style.objectPosition = window.getComputedStyle(tileImage).objectPosition;
+      }
 
       viewer.classList.add("is-shrinking");
       viewer.classList.remove("is-expanded");
