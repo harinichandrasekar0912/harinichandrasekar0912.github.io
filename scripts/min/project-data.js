@@ -1,4 +1,4 @@
-/* scripts/project-data.js (source f2c9840da858f79d), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-data.js (source e2f19d71098310b6), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 window.HariniProjectData = [
 {
@@ -246,7 +246,7 @@ ratio: 1.778
 id: "project-04",
 title: "shade",
 image: "assets/images/work/project-04/hero-1600.webp",
-alt: "Exploded isometric of one six metre control zone in warm paper tones: the slab edge and curtain wall, the slab edge brackets and actuators, and twelve linked blades pulled forward with their shadows, beside a few trees.",
+alt: "Model view of the courtyard façades of the office campus: bands of orange vertical fins in front of dark glass, following the floors at different heights, around a pale courtyard.",
 summary: "A façade study grown out of an IT office campus on Chennai's OMR, a group project by a team of 2 in the sixth-semester studio, 2025. Its courtyard façades used vertical fins that responded to the changing floor heights. In 2026, I returned to the project independently to test whether those fins could perform better environmentally, without losing the logic of the original design. First, I needed to understand the rule that placed them there.",
 meta: "façade study, climate-responsive design · 2025 to 2026 · revit, rhino, grasshopper, radiance, blender · individual study built on a group studio project, team of 2",
 panels: [
@@ -507,7 +507,7 @@ ratio: 1.803
 id: "project-07",
 title: "casa tranquilo",
 image: "assets/images/work/project-07/hero-1600.webp",
-alt: "Isometric view of Casa Tranquilo drawn in pale grey: a two-storey house under a tiled hip roof with a skylight over the courtyard, a swimming pool alongside and trees around the garden walls.",
+alt: "Isometric view of Casa Tranquilo shown as a photonegative, light lines on black: a two-storey house under a hip roof with a skylight over the courtyard, a swimming pool alongside and trees around the garden walls.",
 summary: "How much of a house can a set of drawings explain? Casa Tranquilo is a house in Goa, India, designed by DADO Architecture Studio, North Goa. I made its architectural drawings as freelance work for the studio: two site plans, three floor plans, four sections, two elevations, an isometric view and an exploded axonometric view, thirteen drawings in all. DADO published the project on ArchDaily on 13 November 2026, with my drawings in the project gallery. The design of the house is the studio's; the drawings are entirely mine.",
 meta: "architectural drawings, publication · 2026 · freelance drawing set for DADO Architecture Studio, published on ArchDaily",
 liveUrl: "https://www.archdaily.com/1188078/casa-tranquilo-dado",
