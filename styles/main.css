@@ -1049,7 +1049,7 @@ html[data-pixel="1"] .about-portrait:not(.is-pixel-ready) img {
 .contact-links {
   --contact-tap: 44px;
   display: grid;
-  grid-template-columns: repeat(4, var(--contact-tap));
+  grid-template-columns: repeat(2, var(--contact-tap));
   align-items: center;
   justify-items: center;
   justify-content: center;
