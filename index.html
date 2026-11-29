@@ -20,13 +20,43 @@
     <script>(function () { var q = location.search, h = document.documentElement, m = /[?&]tiles=(cantilever|index|sheet)(?:&|$)/.exec(q); if (m) { h.setAttribute("data-tiles", m[1]); } if (/[?&]wake=1(?:&|$)/.test(q)) { h.setAttribute("data-tiles-wake", ""); } if (/[?&]tilesdebug=1(?:&|$)/.test(q)) { h.setAttribute("data-tiles-debug", ""); } })();</script>
     <meta
       name="description"
-      content="Personal portfolio website for Harini Chandrasekar."
+      content="Harini Chandrasekar, an architecture student from Chennai, India: her architecture, research, films and interactive work."
     >
     <title>Harini Chandrasekar</title>
-    <!-- link preview for application forms, email and messaging apps; the image address must be absolute (update it when the site moves to its own domain) -->
+    <link rel="canonical" href="https://harini.xyz/">
+    <!-- for search engines: who the site belongs to and her other profiles, so a search for her name can be matched to this site -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://harini.xyz/#harini",
+          "name": "Harini Chandrasekar",
+          "url": "https://harini.xyz/",
+          "image": "https://harini.xyz/assets/images/about/portrait-800.webp",
+          "description": "Architecture student from Chennai, India.",
+          "homeLocation": { "@type": "Place", "name": "Chennai, India" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "School of Architecture and Planning, Anna University" },
+          "sameAs": [
+            "https://www.linkedin.com/in/harini-chandrasekar-837691215/",
+            "https://github.com/harinichandrasekar0912"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://harini.xyz/#site",
+          "url": "https://harini.xyz/",
+          "name": "Harini Chandrasekar",
+          "author": { "@id": "https://harini.xyz/#harini" }
+        }
+      ]
+    }
+    </script>
+    <!-- link preview for application forms, email and messaging apps; the image address must be absolute -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Harini Chandrasekar">
-    <meta property="og:description" content="Personal portfolio website for Harini Chandrasekar.">
+    <meta property="og:description" content="Harini Chandrasekar, an architecture student from Chennai, India: her architecture, research, films and interactive work.">
     <meta property="og:url" content="https://harini.xyz/">
     <meta property="og:image" content="https://harini.xyz/assets/images/social/og-image.png">
     <meta property="og:image:width" content="1200">
