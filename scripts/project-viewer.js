@@ -511,20 +511,63 @@
       clone.className = "project-open-clone";
       clone.style.borderRadius = cornerRadius(tileBox(trigger));
       applyBox(clone, rect);
+      var coverImage = null;
+      /* a bar that shows a picture of its own (data-popup-position on the bar: the part of the popup's first picture that matches it)
+         flies with the popup's picture underneath and its own picture on top, which dissolves while it grows (see dissolveCover) */
+      var popupPosition = trigger.getAttribute("data-popup-position");
+
       cloneImage.style.filter = tileFilter(trigger);
-      cloneImage.src = sourceImage ? sourceImage.currentSrc || sourceImage.src : project.image;
-      /* a bar can show one part of its picture (object-position in its markup): the clone starts from that same part */
-      cloneImage.style.objectPosition = sourceImage ? window.getComputedStyle(sourceImage).objectPosition : "";
+
+      if (popupPosition && sourceImage) {
+        cloneImage.src = imageUrl(project.image);
+        cloneImage.style.objectPosition = popupPosition;
+        coverImage = document.createElement("img");
+        coverImage.className = "project-open-clone-cover";
+        coverImage.src = sourceImage.currentSrc || sourceImage.src;
+        coverImage.style.objectPosition = window.getComputedStyle(sourceImage).objectPosition;
+        coverImage.style.filter = tileFilter(trigger);
+        coverImage.alt = "";
+      } else {
+        cloneImage.src = sourceImage ? sourceImage.currentSrc || sourceImage.src : project.image;
+        /* a bar can show one part of its picture (object-position in its markup): the clone starts from that same part */
+        cloneImage.style.objectPosition = sourceImage ? window.getComputedStyle(sourceImage).objectPosition : "";
+      }
+
       cloneImage.alt = "";
       cloneImage.decoding = "async";
       clone.appendChild(cloneImage);
+
+      if (coverImage) {
+        clone.appendChild(coverImage);
+      }
+
       document.body.appendChild(clone);
       activeClone = clone;
 
       return {
         element: clone,
-        image: cloneImage
+        image: cloneImage,
+        cover: coverImage
       };
+    }
+
+    /* the bar's own picture fades out over the first third of the flight (while the frame is still wide, before it would be enlarged), uncovering the popup's first picture underneath
+       (opacity only, so it runs on the compositor) */
+    function dissolveCover(cover, duration) {
+      if (!cover) {
+        return;
+      }
+
+      if (!cover.animate || reducedMotion.matches) {
+        cover.style.opacity = "0";
+        return;
+      }
+
+      cover.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: Math.round(duration * 0.32),
+        easing: "cubic-bezier(0.33, 0, 0.4, 1)",
+        fill: "both"
+      });
     }
 
     function applyBox(element, rect) {
@@ -1199,7 +1242,7 @@
       /* the clone has to be painted before the tile underneath is hidden: wait for its picture to be decoded and for two frames
          (phones and tablets also let the layout settle for a few more) */
       await Promise.all([
-        Promise.race([ensureImageReady(cloneParts.image), wait(300)]),
+        Promise.race([ensureImageReady(cloneParts.image), wait(cloneParts.cover ? 1200 : 300)]),
         waitForLayout()
       ]);
       await waitForProjectMeasurementLayout();
@@ -1220,6 +1263,8 @@
         filterFrom: startFilter,
         filterTo: "grayscale(0)"
       });
+
+      dissolveCover(cloneParts.cover, openFlightDuration());
 
       /* a project with a ritual keeps its panels back until the ritual has run (it starts once the picture has landed) */
       if (!project.ritual) {
@@ -1434,7 +1479,7 @@
 
       /* ...and shrinks back onto the same part of the picture the bar shows */
       if (tileImage && shrinkImage) {
-        shrinkImage.style.objectPosition = window.getComputedStyle(tileImage).objectPosition;
+        shrinkImage.style.objectPosition = activeTrigger.getAttribute("data-popup-position") || window.getComputedStyle(tileImage).objectPosition;
       }
 
       viewer.classList.add("is-shrinking");

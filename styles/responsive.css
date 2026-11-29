@@ -567,3 +567,15 @@
     --title-gap: clamp(2.25rem, 4.8vh, 3.75rem);
   }
 }
+
+/* the Maramangalam bar shows the joined artworks of sheets 1 and 2 a little left of centre, so the lettering always sits clear of the label */
+.archive-bar[data-project-trigger="archive-rurals"] img {
+  object-position: 30% 50%;
+}
+
+/* on a phone the Maramangalam bar is short and narrow: it shows the start of the joined artworks (the village) instead of the middle, where the lettering would sit under the label */
+@media (max-width: 767px) {
+  .archive-bar[data-project-trigger="archive-rurals"] img {
+    object-position: 0% 50%;
+  }
+}

@@ -1119,6 +1119,13 @@ html:not([data-debug-nav-geometry="true"]) .debug-label {
   filter: grayscale(1);
 }
 
+/* a bar with a picture of its own: that picture lies on top of the popup's picture and dissolves during the flight */
+.project-open-clone .project-open-clone-cover {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
 /* the page goes to black with a plain fade (a blurred backdrop here made the first open stutter and was invisible anyway) */
 .project-glass {
   position: absolute;

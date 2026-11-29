@@ -1,4 +1,4 @@
-/* scripts/project-viewer.js (source 04cf67aa5ef21fba), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
+/* scripts/project-viewer.js (source bdeb4eaa0c1dc4da), made smaller by tools/minify.mjs: edit the source, then run node tools/minify.mjs */
 (function () {
 var SCRIPT_DIR = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "") || "scripts/";
 function clamp(value, min, max) {
@@ -387,18 +387,49 @@ var cloneImage = document.createElement("img");
 clone.className = "project-open-clone";
 clone.style.borderRadius = cornerRadius(tileBox(trigger));
 applyBox(clone, rect);
+var coverImage = null;
+var popupPosition = trigger.getAttribute("data-popup-position");
 cloneImage.style.filter = tileFilter(trigger);
+if (popupPosition && sourceImage) {
+cloneImage.src = imageUrl(project.image);
+cloneImage.style.objectPosition = popupPosition;
+coverImage = document.createElement("img");
+coverImage.className = "project-open-clone-cover";
+coverImage.src = sourceImage.currentSrc || sourceImage.src;
+coverImage.style.objectPosition = window.getComputedStyle(sourceImage).objectPosition;
+coverImage.style.filter = tileFilter(trigger);
+coverImage.alt = "";
+} else {
 cloneImage.src = sourceImage ? sourceImage.currentSrc || sourceImage.src : project.image;
 cloneImage.style.objectPosition = sourceImage ? window.getComputedStyle(sourceImage).objectPosition : "";
+}
 cloneImage.alt = "";
 cloneImage.decoding = "async";
 clone.appendChild(cloneImage);
+if (coverImage) {
+clone.appendChild(coverImage);
+}
 document.body.appendChild(clone);
 activeClone = clone;
 return {
 element: clone,
-image: cloneImage
+image: cloneImage,
+cover: coverImage
 };
+}
+function dissolveCover(cover, duration) {
+if (!cover) {
+return;
+}
+if (!cover.animate || reducedMotion.matches) {
+cover.style.opacity = "0";
+return;
+}
+cover.animate([{ opacity: 1 }, { opacity: 0 }], {
+duration: Math.round(duration * 0.32),
+easing: "cubic-bezier(0.33, 0, 0.4, 1)",
+fill: "both"
+});
 }
 function applyBox(element, rect) {
 element.style.left = rect.left + "px";
@@ -916,7 +947,7 @@ removeActiveClone();
 cloneParts = createOpenClone(trigger, project, tileRect);
 prepareProjectOpen(trigger, project, tileRect);
 await Promise.all([
-Promise.race([ensureImageReady(cloneParts.image), wait(300)]),
+Promise.race([ensureImageReady(cloneParts.image), wait(cloneParts.cover ? 1200 : 300)]),
 waitForLayout()
 ]);
 await waitForProjectMeasurementLayout();
@@ -934,6 +965,7 @@ radiusTo: cornerRadius(introFigure()),
 filterFrom: startFilter,
 filterTo: "grayscale(0)"
 });
+dissolveCover(cloneParts.cover, openFlightDuration());
 if (!project.ritual) {
 revealTimer = window.setTimeout(function () {
 revealProjectContent(token);
@@ -1089,7 +1121,7 @@ var tileRect = activeTrigger ? tileBox(activeTrigger).getBoundingClientRect() : 
 var tileImage = activeTrigger ? activeTrigger.querySelector("img") : null;
 var shrinkImage = shrinker.querySelector("img");
 if (tileImage && shrinkImage) {
-shrinkImage.style.objectPosition = window.getComputedStyle(tileImage).objectPosition;
+shrinkImage.style.objectPosition = activeTrigger.getAttribute("data-popup-position") || window.getComputedStyle(tileImage).objectPosition;
 }
 viewer.classList.add("is-shrinking");
 viewer.classList.remove("is-expanded");
