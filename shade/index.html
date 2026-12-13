@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>Shade · Harini Chandrasekar</title>
+    <meta name="description" content="Shade: a façade study, fins that turn with the sun through the day, tested in simulation.">
+    <link rel="canonical" href="https://harini.xyz/shade/">
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <style>
+      html, body { height: 100%; margin: 0; background: #000; color: #faf8f3; }
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      header { padding: max(20px, env(safe-area-inset-top)) 76px 16px max(20px, env(safe-area-inset-left)); }
+      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 500; letter-spacing: 0.01em; }
+      p { margin: 0; max-width: 46em; font-size: 15px; line-height: 1.45; color: rgba(250, 248, 243, 0.72); }
+      main { display: grid; place-items: center; min-height: 0; padding: 0 0 max(16px, env(safe-area-inset-bottom)); }
+      video { display: block; width: 100%; height: 100%; max-height: calc(100vh - 110px); object-fit: contain; background: #000; }
+      .close {
+        position: fixed;
+        top: max(16px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(250, 248, 243, 0.35);
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.45);
+        color: #faf8f3;
+        text-decoration: none;
+        transition: background 200ms ease, border-color 200ms ease;
+      }
+      .close:hover, .close:focus-visible { background: rgba(250, 248, 243, 0.14); border-color: rgba(250, 248, 243, 0.7); outline: none; }
+      .close svg { width: 16px; height: 16px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Shade</h1>
+      <p>A façade study: fins that turn with the sun through the day, tested in simulation.</p>
+    </header>
+    <main>
+      <video controls muted playsinline preload="metadata" aria-label="Shade: the fins turning with the sun through the day">
+        <source src="../assets/videos/shade/shade-fins.mp4#t=0.1" type="video/mp4">
+      </video>
+    </main>
+    <a class="close" href="../?open=project-04" aria-label="go back to shade on the main site">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+    </a>
+    <script>
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") { location.href = document.querySelector(".close").href; }
+      });
+    </script>
+  </body>
+</html>
